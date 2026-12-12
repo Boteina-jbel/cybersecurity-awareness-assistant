@@ -1,0 +1,7 @@
+target/*
+!target/*.jar
+uploads/
+*.log
+.env
+.idea/
+*.iml

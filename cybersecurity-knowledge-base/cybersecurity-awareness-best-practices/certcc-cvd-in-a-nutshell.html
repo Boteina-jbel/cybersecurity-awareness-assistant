@@ -1,0 +1,2883 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A guide to coordinated vulnerability disclosure (CVD) for security researchers, vendors, and coordinators.">
+      
+      
+        <meta name="author" content="CERT Coordination Center">
+      
+      
+        <link rel="canonical" href="https://certcc.github.io/CERT-Guide-to-CVD/tutorials/cvd_in_a_nutshell/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../cvd_is_a_process/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>This Guide in a Nutshell - CERT&reg; Guide to Coordinated Vulnerability Disclosure</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/print-site.css">
+    
+      <link rel="stylesheet" href="../../css/print-site-material.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-87WECW6HCS"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-87WECW6HCS",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-87WECW6HCS",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="cmu" data-md-color-primary="indigo" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-cert-guide-to-cvd-in-a-nutshell" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CERT&amp;reg; Guide to Coordinated Vulnerability Disclosure" class="md-header__button md-logo" aria-label="CERT&reg; Guide to Coordinated Vulnerability Disclosure" data-md-component="logo">
+      
+  <img src="../../assets/Software_Engineering_Institute_Unitmark_White.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CERT&reg; Guide to Coordinated Vulnerability Disclosure
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              This Guide in a Nutshell
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CERTCC/CERT-Guide-to-CVD" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CERTCC/CERT-Guide-to-CVD
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://certcc.github.io/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  CVD Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learning CVD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../howto/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CVD How-To
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../topics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Understanding CVD
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/conclusion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CERT&amp;reg; Guide to Coordinated Vulnerability Disclosure" class="md-nav__button md-logo" aria-label="CERT&reg; Guide to Coordinated Vulnerability Disclosure" data-md-component="logo">
+      
+  <img src="../../assets/Software_Engineering_Institute_Unitmark_White.svg" alt="logo">
+
+    </a>
+    CERT&reg; Guide to Coordinated Vulnerability Disclosure
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CERTCC/CERT-Guide-to-CVD" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CERTCC/CERT-Guide-to-CVD
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://certcc.github.io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../.." class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    CVD Guide
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Learning CVD
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Learning CVD
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    This Guide in a Nutshell
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    This Guide in a Nutshell
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#understanding-cvd" class="md-nav__link">
+    <span class="md-ellipsis">
+      Understanding CVD
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Understanding CVD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principles-of-coordinated-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Principles of Coordinated Vulnerability Disclosure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-in-coordinated-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roles in Coordinated Vulnerability Disclosure
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roles in Coordinated Vulnerability Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#relationships-between-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Relationships Between Roles
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phases-of-coordinated-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phases of Coordinated Vulnerability Disclosure
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phases of Coordinated Vulnerability Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-does-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      Who Does What?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-coordinate-vulnerability-disclosures" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to Coordinate Vulnerability Disclosures
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to Coordinate Vulnerability Disclosures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparation-for-coordinating-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparation for Coordinating Vulnerability Disclosure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initiating-a-coordinated-vulnerability-disclosure-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      Initiating a Coordinated Vulnerability Disclosure Case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordinating-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Coordinating Vulnerability Disclosure
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Coordinating Vulnerability Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#embargoes-in-coordinated-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Embargoes in Coordinated Vulnerability Disclosure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complications-in-coordinated-vulnerability-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Complications in Coordinated Vulnerability Disclosure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ongoing-coordination-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ongoing Coordination Operations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cvd-reference-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      CVD Reference Information
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    CVD Overview
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            CVD Overview
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cvd_is_a_process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Coordinated Vulnerability Disclosure is a Process, Not an Event
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../terminology/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    CVD Terminology
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../response_process/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Vulnerability Response Processes
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Vulnerability Response Processes
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response_process/reporter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reporter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response_process/vendor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Vendor
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../response_process/deployer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../coord_certcc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Engaging CERT/CC
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            Engaging CERT/CC
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coord_certcc/reporter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reporters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coord_certcc/vendor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Vendors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../howto/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    CVD How-To
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../topics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Understanding CVD
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../about/conclusion/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    About
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-cert-guide-to-cvd-in-a-nutshell">The <em><abbr title="The CERT Division of the Software Engineering Institute">CERT</abbr> Guide to <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></em> in a Nutshell</h1>
+<p>Software-based products and services have vulnerabilities&mdash;conditions
+or behaviors that allow the violation of an explicit or implicit
+security policy. This should come as no surprise to those familiar with
+software. What many find surprising nowadays is just how many products
+and services should be considered <em>software based</em>. The devices we depend
+on to communicate and coordinate our lives, transport us from place to
+place, and keep us healthy have in recent years become more and more
+connected both to each other and to the world at large. As a result,
+society has developed an increasing dependence on software-based
+products and services along with a commensurate need to address the
+vulnerabilities that inevitably accompany them.</p>
+<p>Adversaries take advantage of vulnerabilities to achieve goals at odds
+with the developers, deployers, users, and other stakeholders of the
+systems we depend on. Notifying the public that a problem exists without
+offering a specific course of action to remediate it can result in
+giving an adversary the advantage while the remediation gap persists.
+Yet there is no optimal formula for minimizing the potential for harm to
+be done short of avoiding the introduction of vulnerabilities in the
+first place. In short, vulnerability disclosure appears to be a <a href="../../topics/principles/wicked_problem/">wicked
+problem</a>.</p>
+<p>Coordinated Vulnerability Disclosure (<abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>) is a process for reducing
+adversary advantage while an information security vulnerability is being
+mitigated. <a href="../cvd_is_a_process/"><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> is a process, not an event.</a> Releasing a patch or
+publishing a document are important events within the process, but do
+not define it.</p>
+<div class="admonition question">
+<p class="admonition-title">The Core Questions of Coordinated Vulnerability Disclosure</p>
+<p><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> participants can be thought of as repeatedly asking these questions:</p>
+<ol>
+<li>What actions should I take in response to this knowledge?</li>
+<li>Who else needs to know what, and when?</li>
+</ol>
+<p>The <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process continues until the answers to these questions are
+<em>nothing</em>, and <em>nobody</em>.</p>
+</div>
+<p><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> should not be confused with <a href="../terms/vulnerability_management/">Vulnerability Management</a> (<abbr title="Vulnerability Management">VM</abbr>).
+<abbr title="Vulnerability Management">VM</abbr> encompasses the process downstream of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>, once the vulnerability has
+been disclosed and deployers must take action to respond.</p>
+<div class="admonition info">
+<p class="admonition-title">What's on this Page?</p>
+<p><!--start-->The <em><abbr title="The CERT Division of the Software Engineering Institute">CERT</abbr> Guide to <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> in a Nutshell</em> provides an overview of many of the topics covered
+later in this documentation, with links to more detailed information. We're providing
+it here as a preview of what's to come as you work through the remainder of the site.<!--end--></p>
+</div>
+<h2 id="understanding-cvd">Understanding <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></h2>
+<p>While we provide more practical guidance in the <a href="../../howto/">How To</a> section,
+this section provides a more abstract understanding of Coordinated Vulnerability Disclosure (<abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>).
+This section is intended for those who want to understand the principles, roles, and phases of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>.</p>
+<pre class="mermaid"><code>---
+title: CVD Overview
+---
+flowchart LR
+Principles --&gt;|guide| Roles
+Roles --&gt;|perform| Phases
+Principles --&gt;|support| Phases
+</code></pre>
+<h3 id="principles-of-coordinated-vulnerability-disclosure">Principles of Coordinated Vulnerability Disclosure</h3>
+<p>Over the years, the <abbr title="CERT Coordination Center, a part of the Software Engineering Institute at Carnegie Mellon University">CERT/CC</abbr> has identified a number of principles that guide our efforts in coordinating vulnerability disclosures and which
+seem to be present in many successful <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> programs.
+These principles include the following:</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 9c1.11 0 2 .89 2 2v3c0 1.11-.89 2-2 2h-2.23l-1.24-1.23c-.75-.77-1.76-1.17-2.83-1.17s-2.07.4-2.83 1.17L7.64 16H6c-1.11 0-2-.89-2-2v-3c0-1.11.89-2 2-2zm0-2H6a4 4 0 0 0-4 4H1v3h1a4 4 0 0 0 4 4h2.5c.04-.06.09-.12 1.79-1.82.39-.39.9-.58 1.41-.58.52 0 1.03.19 1.42.58L14.91 18H18a4 4 0 0 0 4-4h1v-3h-1a4 4 0 0 0-4-4"/></svg></span> <a href="../../topics/principles/reduce_harm/">Reduce Harm</a></p>
+<hr />
+<p>At its core, harm reduction with respect to vulnerable software is about
+balancing the ability for system defenders to take action while avoiding
+an increase in attacker advantage.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M544 248v3.3l69.7-69.7c21.9-21.9 21.9-57.3 0-79.2l-78.1-78c-21.9-21.9-57.3-21.9-79.2 0l-40.1 40.1c-2.7-.3-5.5-.5-8.3-.5H296c-37.1 0-67.6 28-71.6 64h-.4v120c0 22.1 17.9 40 40 40s40-17.9 40-40v-88h160c44.2 0 80 35.8 80 80zm-208-56v56c0 39.8-32.2 72-72 72s-72-32.2-72-72V129.4c-35.9 6.2-65.8 32.3-76 68.2l-16.5 57.6-73.2 73.2c-21.9 21.9-21.9 57.3 0 79.2l78.1 78.1c21.9 21.9 57.3 21.9 79.2 0l37.7-37.7c.9 0 1.8.1 2.7.1h160c26.5 0 48-21.5 48-48 0-5.6-1-11-2.7-16h2.7c26.5 0 48-21.5 48-48 0-12.8-5-24.4-13.2-33 25.7-5 45.1-27.6 45.2-54.8v-.4c-.1-30.8-25.1-55.8-56-55.8H336z"/></svg></span> <a href="../../topics/principles/presume_benevolence/">Presume Benevolence</a></p>
+<hr />
+<p>In terms of the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process, we
+have found that it is usually best to assume that any individual who has
+taken the time and effort to reach out to a vendor or a coordinator to
+report an issue is likely benevolent and sincerely wishes to reduce the
+risk posed by the vulnerability.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m3 13.5 8-11.47V13.5zm9.5 0c1.35-3.75 1.17-8.79 0-12.5 4.76 1.54 8.4 7.4 8.46 12.5zm8.6 3.58c-.41.64-.89 1.19-1.45 1.66-.65-.29-1.23-.74-1.69-1.24-1.49 1.93-4.5 1.93-5.99 0-1.47 1.93-4.5 1.93-5.97 0-.5.5-1.05.95-1.7 1.24-1.14-.94-2-2.28-2.3-3.74h19.94a6.4 6.4 0 0 1-.84 2.08M20.96 23q-1.59 0-3-.75c-1.84 1-4.15 1-5.99 0-1.84 1-4.15 1-5.97 0-1.23.69-2.64.8-4 .75v-2c1.41.05 2.77-.1 4-1 1.74 1.25 4.21 1.25 5.97 0 1.77 1.25 4.23 1.25 5.99 0 1.21.9 2.58 1.05 3.98 1v2z"/></svg></span> <a href="../../topics/principles/avoid_surprise/">Avoid Surprise</a></p>
+<hr />
+<p>As with most situations in which multiple parties are engaged in a
+potentially stressful and contentious negotiation, surprise tends to
+increase the risk of a negative outcome.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M367.1 160c.6-5.3.9-10.6.9-16C368 64.5 303.5 0 224 0S80 64.5 80 144c0 5.4.3 10.7.9 16H80c-26.5 0-48 21.5-48 48s21.5 48 48 48h288c26.5 0 48-21.5 48-48s-21.5-48-48-48zM96 288l104.8 209.7c4.4 8.8 13.3 14.3 23.2 14.3s18.8-5.5 23.2-14.3L352 288z"/></svg></span> <a href="../../topics/principles/incentivize_behavior/">Incentivize Desired Behavior</a></p>
+<hr />
+<p>Not everyone shares the same values, concerns, perspectives, or even
+ethical foundations, so it's not reasonable to expect everyone to play
+by your rules. Keeping that in mind, we've found that it's usually
+better to reward good behavior than try to punish bad behavior.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5v16h6v-1.5H7V18h2v-1.5H5V15h4v-1.5H7V12h2v-1.5H5V9h4V5h1.5v4H12V7h1.5v2H15V5h1.5v4H18V7h1.5v2H21V3H5a2 2 0 0 0-2 2m3 2a1 1 0 0 1-1-1 1 1 0 0 1 1-1 1 1 0 0 1 1 1 1 1 0 0 1-1 1"/></svg></span> <a href="../../topics/principles/ethics/">Ethical Considerations</a></p>
+<hr />
+<p>Various computing-related professional societies have established their
+own codes of ethics. Each of these has some application to <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0m14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.75.75 0 0 1 1.042.018.75.75 0 0 1 .018 1.042"/></svg></span> <a href="../../topics/principles/process_improvement/">Process Improvement</a></p>
+<hr />
+<p>In reviewing their experience in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process, participants should
+capture ideas that worked well and note failures. This feedback can be
+used to improve both the Software Development Lifecycle and the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>
+process itself.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v6h.73l-3.94 7H2v6h6v-2h8v2h6v-6h-3.79l-3.94-7H15V3m-4 2h2v2h-2m1 2.04 4 7.11V18H8v-1.85M4 18h2v2H4m14-2h2v2h-2"/></svg></span> <a href="../../topics/principles/wicked_problem/"><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> is a Wicked Problem</a></p>
+<hr />
+<p>The term <em>wicked problem</em> is used to describe a problem that
+    is difficult or impossible to solve because of incomplete, contradictory,
+    and changing requirements that are often difficult to recognize.</p>
+</li>
+</ul>
+</div>
+<h3 id="roles-in-coordinated-vulnerability-disclosure">Roles in Coordinated Vulnerability Disclosure</h3>
+<p>Certain roles are critical to the Coordinated Vulnerability Disclosure
+process, as described in the following sections:</p>
+<div class="grid cards">
+<ul>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span> <a href="../../topics/roles/finder/"><strong>Finder (Discoverer)</strong></a> -- the individual or organization that identifies the vulnerability</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 11h-2V5h2m0 10h-2v-2h2m7-11H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2"/></svg></span> <a href="../../topics/roles/finder/"><strong>Reporter</strong></a> -- the individual or organization that notifies the vendor of the vulnerability</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H3v2h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h2V3m6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3z"/></svg></span> <a href="../../topics/roles/vendor/"><strong>Vendor</strong></a> -- the individual or organization that created or maintains the product that is vulnerable</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg></span> <a href="../../topics/roles/deployer/"><strong>Deployer</strong></a> -- the individual or organization that must deploy a patch or take other remediation action</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 5H8l4-4 4 4h-3v4.43c-.75.46-1.42 1.03-2 1.69zm11 6-4-4v3a6.747 6.747 0 0 0-7 6.17A3.006 3.006 0 0 0 9.17 20 3.006 3.006 0 0 0 13 21.83 3.01 3.01 0 0 0 14.83 18c-.3-.86-.98-1.53-1.83-1.83.47-4 4.47-4.2 4.95-4.2v3zm-11.37.59A7.63 7.63 0 0 0 6 10V7l-4 4 4 4v-3c1.34.03 2.63.5 3.64 1.4.25-.64.58-1.25.99-1.81"/></svg></span> <a href="../../topics/roles/coordinator/"><strong>Coordinator</strong></a> -- an individual or organization that facilitates the coordinated response process</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.51 5.51 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.5 5.5 0 0 1 3.102 8.05 3.5 3.5 0 0 1 2 5.5M11 4a3.001 3.001 0 0 1 2.22 5.018 5 5 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.75.75 0 0 1-.549-.514 3.51 3.51 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4m-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5"/></svg></span> <a href="../../topics/roles/other_roles/"><strong>Other Roles</strong></a> -- other roles that may be involved in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Participants Can Play Multiple Roles</p>
+<p>It is possible and often the case that individuals and organizations
+play multiple roles. For example, a cloud service provider might act as
+both vendor and deployer, while a researcher might act as both finder
+and reporter. A vendor may also be both a deployer and a coordinator. In
+fact, the <abbr title="CERT Coordination Center, a part of the Software Engineering Institute at Carnegie Mellon University">CERT/CC</abbr> has played all five roles over time, although not
+usually simultaneously.</p>
+</div>
+<h4 id="relationships-between-roles">Relationships Between Roles</h4>
+<p>Although a more detailed description of the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process is provided in <a href="../../topics/phases/">Phases of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></a>, a simple sketch of the relationships
+between these roles is shown in the figure below.</p>
+<pre class="mermaid"><code>---
+title: Coordination Relationships in CVD
+---
+flowchart TB
+    subgraph C[Coordination]
+        direction LR
+        subgraph A[Often&lt;br/&gt;Same&lt;br/&gt;Entity]
+            reporter([Reporter])
+            finder([Finder])
+        end
+        vendor([Vendor])
+        subgraph D[Sometimes&lt;br/&gt;Included]
+            coordinator([Coordinator])
+            deployer([Deployer])
+        end
+    end
+    public([Public])
+
+    finder &lt;--&gt; reporter
+    reporter &lt;--&gt; vendor
+    vendor &lt;-.-&gt; coordinator
+    reporter &lt;-.-&gt; coordinator
+    vendor &lt;-.-&gt; deployer
+    coordinator &lt;-.-&gt; deployer
+    reporter &lt;-.-&gt; deployer
+    C --&gt;|publish| public</code></pre>
+<h3 id="phases-of-coordinated-vulnerability-disclosure">Phases of Coordinated Vulnerability Disclosure</h3>
+<p>Below, we adapt a version of the
+<a href="https://www.iso.org/standard/69725.html" target="_blank"><abbr title="International Organization for Standardization">ISO</abbr>/<abbr title="International Electrotechnical Commission">IEC</abbr> 30111:2019 Information technology&mdash;Security techniques&mdash;Vulnerability handling processes</a>
+with more phases to better describe what we have seen at the <abbr title="CERT Coordination Center, a part of the Software Engineering Institute at Carnegie Mellon University">CERT/CC</abbr></p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span> <a href="../../topics/phases/discovery/"><strong>Discovery</strong></a></p>
+<hr />
+<p>A researcher (not necessarily an academic one) discovers a vulnerability by using one of numerous tools and processes.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 11h-2V5h2m0 10h-2v-2h2m7-11H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2"/></svg></span> <a href="../../topics/phases/reporting/"><strong>Reporting</strong></a></p>
+<hr />
+<p>A researcher submits a vulnerability report to a software or product vendor, or a third-party coordinator if necessary.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.11 0 2-.89 2-2V4a2 2 0 0 0-2-2m-9.53 12L7 10.5l1.4-1.41 2.07 2.08L15.6 6 17 7.41z"/></svg></span> <a href="../../topics/phases/validation/"><strong>Validation</strong></a> and <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 13v-2h14v2zm0 6v-2h14v2zM7 7V5h14v2zM3 8V5H2V4h2v4zm-1 9v-1h3v4H2v-1h2v-.5H3v-1h1V17zm2.25-7a.75.75 0 0 1 .75.75c0 .2-.08.39-.21.52L3.12 13H5v1H2v-.92L4 11H2v-1z"/></svg></span> <a href="../../topics/phases/prioritization/"><strong>Prioritization</strong></a></p>
+<hr />
+<p>The analyst validates the report to ensure accuracy before action can be taken and prioritizes reports relative to others.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 3c-1.1 0-2 .9-2 2s-.9 2-2 2v2c1.1 0 2 .9 2 2s.9 2 2 2h2v-2H5v-1c0-1.1-.9-2-2-2 1.1 0 2-.9 2-2V5h2V3m4 0c1.1 0 2 .9 2 2s.9 2 2 2v2c-1.1 0-2 .9-2 2s-.9 2-2 2H9v-2h2v-1c0-1.1.9-2 2-2-1.1 0-2-.9-2-2V5H9V3zm11 3v12c0 1.11-.89 2-2 2H4a2 2 0 0 1-2-2v-3h2v3h16V6h-2.97V4H20c1.11 0 2 .89 2 2"/></svg></span> <a href="../../topics/phases/remediation/"><strong>Remediation</strong></a></p>
+<hr />
+<p>A remediation plan (ideally a software patch, but could also be other mechanisms) is developed and tested.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11H4V8h16m0 7h-7v-2h7m0 6h-7v-2h7m-9 2H4v-6h7m9.33-8.33L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V3z"/></svg></span> <a href="../../topics/phases/public_awareness/"><strong>Public Awareness</strong></a></p>
+<hr />
+<p>The vulnerability and its remediation plan is disclosed to the public.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <a href="../../topics/phases/deployment/"><strong>Deployment</strong></a></p>
+<hr />
+<p>The remediation is applied to deployed systems.</p>
+</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Vulnerability Handling Process Models</p>
+<p>There have been a number of proposed models of the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process that have slightly varying phases. Some of the most notable include:</p>
+<ul>
+<li>2002 Christey and Wysopal <a href="https://datatracker.ietf.org/doc/draft-christey-wysopal-vuln-disclosure/" target="_blank">Responsible Vulnerability Disclosure Process</a></li>
+<li>2004 National Infrastructure Advisory Council <a href="https://www.dhs.gov/xlibrary/assets/vdwgreport.pdf" target="_blank">Vulnerability Disclosure Framework</a></li>
+<li>2018 <abbr title="International Organization for Standardization">ISO</abbr>/<abbr title="International Electrotechnical Commission">IEC</abbr> 29147:2018 <a href="https://www.iso.org/standard/72311.html" target="_blank">Information technology -- Security techniques -- Vulnerability disclosure</a></li>
+<li>2019 <abbr title="International Organization for Standardization">ISO</abbr>/<abbr title="International Electrotechnical Commission">IEC</abbr> 30111:2019 <a href="https://www.iso.org/standard/69725.html" target="_blank">Information technology -- Security techniques -- Vulnerability handling processes</a></li>
+</ul>
+</div>
+<h4 id="who-does-what">Who Does What?</h4>
+<p>Extending the diagram from the <a href="../../topics/roles/">Roles in <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></a> page,
+we can see how the roles interact in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process.</p>
+<pre class="mermaid"><code>---
+title: CVD Role Relationships
+---
+flowchart TB
+    subgraph C[Coordination]
+        direction LR
+    subgraph A[Often Same Entity]
+        Reporter([Reporter])
+        Finder([Finder])
+    end
+    Vendor([Vendor])
+    subgraph B[Sometimes Included]
+        Coordinator([Coordinator])
+        Deployer([Deployer])
+    end
+
+    end
+
+    Finder --&gt;|shares vul&lt;br/&gt;info with| Reporter
+    Reporter --&gt;|reports&lt;br/&gt;vul to| Vendor
+    Reporter -.-&gt;|provides vul&lt;br/&gt;info to| Deployer
+    Reporter -.-&gt;|reports&lt;br/&gt;vul to| Coordinator
+
+    Vendor --&gt;|coordinates&lt;br/&gt;with| Reporter
+    Vendor -.-&gt;|coordinates&lt;br/&gt;with| Coordinator
+    Vendor --&gt;|provides vul info&lt;br/&gt;and/or patch to| Deployer
+
+    Coordinator -.-&gt;|coordinates&lt;br/&gt;with| Vendor
+    Coordinator -.-&gt;|coordinates&lt;br/&gt;with| Reporter
+    Coordinator -.-&gt;|provides vul&lt;br/&gt;info to| Deployer
+
+    Deployer --&gt;|provides&lt;/br&gt;feedback to| Vendor
+
+    C --&gt;|publish| Public([Public])</code></pre>
+<p>A mapping of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> phases to <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> roles is provided in the following table.</p>
+<table>
+<thead>
+<tr>
+<th>Role &rarr;<br/>Phases &darr;</th>
+<th>Finder</th>
+<th>Reporter</th>
+<th>Vendor</th>
+<th>Coordinator</th>
+<th>Deployer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>Finds Vulnerabilities</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Prepares report</td>
+<td>Reports vuls to vendor(s) and/or coordinator(s)</td>
+<td>Receives reports</td>
+<td>Receives reports</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>-</td>
+<td>-</td>
+<td>Validates reports received</td>
+<td>Validates reports received</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Prioritization</td>
+<td>-</td>
+<td>-</td>
+<td>Prioritizes reports for response</td>
+<td>Prioritizes reports for response</td>
+<td>Prioritizes fixes for deployment</td>
+</tr>
+<tr>
+<td>Remediation</td>
+<td>-</td>
+<td>Confirms fix</td>
+<td>Prepares patches, develops advice, workarounds</td>
+<td>Coordinates multiparty response, develops advice, workarounds</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Public Awareness</td>
+<td>Publishes advisory</td>
+<td>Publishes advisory</td>
+<td>Publishes advisory</td>
+<td>Publishes advisory</td>
+<td>Receives advisory</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Deploys fix or mitigation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-coordinate-vulnerability-disclosures">How to Coordinate Vulnerability Disclosures</h2>
+<p>This section provides guidance for folks who are actively engaged in Coordinated Vulnerability Disclosure (<abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>)
+and are looking for advice on how to handle specific situations.
+We have organized it roughly in the order that you might encounter these problems,
+although we're not strictly adhering to the <a href="../../topics/phases/">Phases</a> we've outlined in the <a href="../../topics/">Understanding <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></a> section.</p>
+<div class="admonition note">
+<p class="admonition-title">How to Use This Section</p>
+<p>Each page is intended to be a standalone resource, allowing you to directly access the advice you need.
+This means that some of the advice may be repeated across pages, but we try to cross-reference where possible.</p>
+<p>The navigation on the left side of the page is organized by topic, consistent with the structure of this page.
+Where necessary, navigation within each page is also provided in the right-hand column.
+You can use the navigation buttons at the bottom of the page to move through the advice in sequence.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title"><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> Recipe Cards</p>
+<div class="admonition info inline end">
+<p>Like a recipe card, each item includes an <em>ingredients</em> list that describes</p>
+<ul>
+<li>the <em>roles</em> affected</li>
+<li>the <em>phases</em> in which the problem is likely to arise</li>
+<li>the <em>problem</em> itself</li>
+</ul>
+</div>
+<p>In this edition of the Guide, we have organized our problem solving advice into a set of recipe cards.</p>
+<p>The <em>recipe</em> portion of each card provides a set of instructions for resolving the problem.
+These aren't necessarily step-by-step instructions, but rather a set of guidelines to help you navigate the problem.</p>
+</div>
+<h3 id="preparation-for-coordinating-vulnerability-disclosure">Preparation for Coordinating Vulnerability Disclosure</h3>
+<p>Whether you're a security researcher, a vendor, or a coordinator,
+there are a few things you can do to prepare for a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process.
+This section provides some general advice on how to get ready for a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process,
+and how to make sure you're in a good position to handle any issues that might arise.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8h-2c0 3.32-2.68 6-6 6a6 6 0 0 1-6-6 6 6 0 0 1 6-6c.43 0 .86.05 1.27.14l1.61-1.6Q15.5 2 14 2m6.59 1.58L14 10.17l-2.38-2.38-1.41 1.42L14 13l8-8m-17.07.82A8.01 8.01 0 0 0 2 12a8 8 0 0 0 8 8c.64 0 1.27-.08 1.88-.23-1.76-.39-3.38-1.27-4.71-2.48A6 6 0 0 1 4 12c0-.3.03-.59.07-.89C4.03 10.74 4 10.37 4 10c0-1.44.32-2.87.93-4.18"/></svg></span> <a href="../../howto/preparation/disclosure_choices/">Disclosure Choices</a></p>
+<hr />
+<p>There are several options for how to disclose a vulnerability.
+Each of these disclosure options have advantages and disadvantages.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 3C9.23 3 6.19 5.95 6 9.66l-1.92 2.53c-.24.31 0 .81.42.81H6v3c0 1.11.89 2 2 2h1v3h7v-4.69c2.37-1.12 4-3.51 4-6.31 0-3.86-3.12-7-7-7m1 11h-2v-2h2zm1.75-5.19c-.29.4-.66.69-1.11.93-.25.16-.42.33-.51.52-.09.18-.13.43-.13.74h-2c0-.5.11-.92.31-1.18.19-.27.54-.57 1.05-.91.26-.16.47-.36.61-.59.16-.23.23-.5.23-.82 0-.3-.08-.56-.26-.75-.18-.18-.44-.28-.75-.28a1 1 0 0 0-.66.23c-.18.16-.27.39-.28.69h-1.93l-.01-.03c-.01-.79.25-1.36.77-1.77.54-.39 1.24-.59 2.11-.59.93 0 1.66.23 2.19.68.54.45.81 1.06.81 1.82 0 .5-.15.91-.44 1.31"/></svg></span> <a href="../../howto/preparation/why_coordinate/">Why Coordinate?</a></p>
+<hr />
+<p>The
+public and especially users of vulnerable products deserve to be
+informed about issues with those products and how the vendor handles
+those issues. At the same time, disclosing such information without
+review and mitigation only opens the public up to exploitation. The
+ideal scenario occurs when everyone coordinates and cooperates to
+protect the public.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.67 10.5c-1.27 0-2.4.8-2.82 2h-1.68V7.77l3.49 2.09 1-1.72L14.11 6l3.57-2.14-1-1.72-3.51 2.09V2h-2v2.23L7.68 2.14l-1 1.72L10.23 6 6.66 8.14l1 1.72 3.51-2.09v4.73H9.5c-1.14-3.18-5.84-2.37-5.84 1s4.7 4.18 5.84 1h1.67V20a2 2 0 0 0-2 2h6a2 2 0 0 0-2-2v-5.5h1.68c.81 2.3 3.88 2.72 5.28.73s-.03-4.73-2.46-4.73m-11 4c-.89 0-1.34-1.08-.71-1.71s1.71-.18 1.71.71a1 1 0 0 1-1 1m11 0c-.89 0-1.34-1.08-.71-1.71s1.71-.18 1.71.71a1 1 0 0 1-1 1"/></svg></span> <a href="../../howto/preparation/avoid_risk/">Avoid Unnecessary Risk</a></p>
+<hr />
+<p>Looking for vulnerabilities in software and hardware is a critical part of
+the security ecosystem. However, it is important to do so in a way that
+minimizes the potential for harm to others.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M2.5 1.75v11.5c0 .138.112.25.25.25h3.17a.75.75 0 0 1 0 1.5H2.75A1.75 1.75 0 0 1 1 13.25V1.75C1 .784 1.784 0 2.75 0h8.5C12.216 0 13 .784 13 1.75v7.736a.75.75 0 0 1-1.5 0V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25m13.274 9.537zl-4.557 4.45a.75.75 0 0 1-1.055-.008l-1.943-1.95a.75.75 0 0 1 1.062-1.058l1.419 1.425 4.026-3.932a.75.75 0 1 1 1.048 1.074M4.75 4h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5M4 7.75A.75.75 0 0 1 4.75 7h2a.75.75 0 0 1 0 1.5h-2A.75.75 0 0 1 4 7.75"/></svg></span> <a href="../../howto/preparation/choosing_policy/">Choosing a Disclosure Policy</a></p>
+<hr />
+<p>A well-defined policy
+makes it clear what other participants in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process can expect
+when they engage with you and establishes good relationships between
+finders, reporters, vendors, coordinators, and other stakeholders." end="</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.5 17c-.13 0-.26 0-.39.04l-1.61-3.25a2.5 2.5 0 0 0-1.75-4.29c-.13 0-.25 0-.39.04l-1.63-3.25c.48-.45.77-1.08.77-1.79a2.5 2.5 0 0 0-5 0c0 .71.29 1.34.76 1.79L8.64 9.54c-.14-.04-.26-.04-.39-.04a2.5 2.5 0 0 0-1.75 4.29l-1.61 3.25C4.76 17 4.63 17 4.5 17a2.5 2.5 0 0 0 0 5A2.5 2.5 0 0 0 7 19.5c0-.7-.29-1.34-.76-1.79l1.62-3.25c.14.04.26.04.39.04s.25 0 .39-.04l1.63 3.25c-.47.45-.77 1.09-.77 1.79a2.5 2.5 0 0 0 5 0A2.5 2.5 0 0 0 12 17c-.13 0-.26 0-.39.04L10 13.79c.46-.45.75-1.08.75-1.79s-.29-1.34-.75-1.79l1.61-3.25c.13.04.26.04.39.04s.26 0 .39-.04L14 10.21c-.45.45-.75 1.09-.75 1.79a2.5 2.5 0 0 0 2.5 2.5c.13 0 .25 0 .39-.04l1.63 3.25c-.47.45-.77 1.09-.77 1.79a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0-2.5-2.5"/></svg></span> <a href="../../howto/preparation/topology/">Communication Topology</a></p>
+<hr />
+<p>The complexity of coordination problems increases rapidly as more
+parties are involved in the coordination effort.
+As a result, multiparty coordination using point-to-point
+communications do not scale well.</p>
+</li>
+</ul>
+</div>
+<h3 id="initiating-a-coordinated-vulnerability-disclosure-case">Initiating a Coordinated Vulnerability Disclosure Case</h3>
+<p>Sometimes, the hardest part of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> is getting started.
+You might know about a vulnerability, but not know how to reach the vendor.
+Or you might be having trouble getting the vendor to respond.
+This section provides some advice on how to get the ball rolling.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 22c-.6 0-1-.4-1-1v-3H4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2h-6.1l-3.7 3.7c-.2.2-.4.3-.7.3zm4-11V5h-2v6m2 4v-2h-2v2z"/></svg></span> <a href="../../howto/initiation/useful_reports/">Providing Useful Reports</a></p>
+<hr />
+<p>Reporting a vulnerability requires that the vulnerability is
+well-documented. This typically means providing high-quality and actionable
+information to the vendor or coordinator.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.89 5H18.5v2a2.5 2.5 0 0 1-5 0V5.25c0-.14-.11-.25-.25-.25h-2.5c-.14 0-.25.11-.25.25V7a2.5 2.5 0 0 1-5 0V5H4.11C3 4.97 2.03 5.87 2 7v12c.03 1.13 1 2.03 2.11 2h15.78c1.11.03 2.08-.87 2.11-2V7c-.03-1.13-1-2.03-2.11-2M7 18H5v-2h2zm0-4H5v-2h2zm4 4H9v-2h2zm0-4H9v-2h2zm4 4h-2v-2h2zm0-4h-2v-2h2zm4 4h-2v-2h2zm0-4h-2v-2h2zm-3-6c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1s1 .45 1 1v3c0 .55-.45 1-1 1M8 8c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1s1 .45 1 1v3c0 .55-.45 1-1 1"/></svg></span> <a href="../../howto/initiation/find_vendor_contact/">Finding Vendor Contacts</a></p>
+<hr />
+<p>Making initial contact with a vendor can sometimes be more difficult
+than it should be.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v11l3-3 3 3 3-3 3 3 3-3 3 3V11a9 9 0 0 0-9-9M9 8a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2m6 0a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2"/></svg></span> <a href="../../howto/initiation/unresponsive_vendor/">Unresponsive Vendor</a></p>
+<hr />
+<p>Sometimes, even when you can <a href="../../howto/initiation/find_vendor_contact/">find contact informaiont for the vendor</a>,
+not all vendors have established processes for receiving vulnerability reports.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 19v3H2v-9zM19.09 7.5l-.84 2.76-10.12-3A2.89 2.89 0 0 0 5.1 4.5a2.89 2.89 0 0 0-2.76 3.03 2.897 2.897 0 0 0 5.23 1.58l10.12 3-.84 2.78 4.82-2.6z"/></svg></span> <a href="../../howto/initiation/reduce_reporting_friction/">Reduce Reporting Friction</a></p>
+<hr />
+<p>As a vendor, it is important to not treat reporters with suspicion or
+hostility. It's likely they have important information about your
+product, and they want to share it with you.</p>
+</li>
+</ul>
+</div>
+<h3 id="coordinating-vulnerability-disclosure">Coordinating Vulnerability Disclosure</h3>
+<p>Participating in a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process can be challenging.
+This section provides some advice on how to handle common issues that might arise during the coordination process.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4v2h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-4.81 2c-.87 0-1.57.2-2.11.59-.52.41-.78.98-.77 1.77l.01.03h1.93c.01-.3.1-.53.28-.69a1 1 0 0 1 .66-.23c.31 0 .57.1.75.28.18.19.26.45.26.75 0 .32-.07.59-.23.82-.14.23-.35.43-.61.59-.51.34-.86.64-1.05.91-.2.26-.31.68-.31 1.18h2c0-.31.04-.56.13-.74.09-.19.26-.36.51-.52.45-.24.82-.53 1.11-.93s.44-.81.44-1.31c0-.76-.27-1.37-.81-1.82-.53-.45-1.26-.68-2.19-.68M11 12v2h2v-2z"/></svg></span> <a href="../../howto/coordination/coordinator_reasons/">Reasons to Engage a Coordinator</a></p>
+<hr />
+<p>Reporter experience, capacity, and the number or nature of vendors
+involved can all play a role in determining whether a coordinator is
+needed. In addition, disputes between reporters and vendors, or the
+potential for major infrastructure impacts, can also necessitate the
+involvement of a coordinator.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3c0 3 5 7-3 7a2 2 0 0 0-2 2v2h16v-2a2 2 0 0 0-2-2c-8 0-3-4-3-7 0-2-1.34-3-3-3M6 19v2h12v-2z"/></svg></span> <a href="../../howto/coordination/validation/">Validation</a></p>
+<hr />
+<p>Not all reports are actionable. Some reports may under-specify the
+problem, making it difficult or impossible to reproduce. Some may
+contain irrelevant details. Some will be well written and concise, but
+many will not. Some reports could describe problems that are already
+known or for which a fix is already in the pipeline.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m18 21-4-4h3V7h-3l4-4 4 4h-3v10h3M2 19v-2h10v2M2 13v-2h7v2M2 7V5h4v2z"/></svg></span> <a href="../../howto/coordination/prioritization/">Prioritization</a></p>
+<hr />
+<p>Even for the reports a vendor accepts as <a href="../../howto/coordination/validation/">valid</a> (in scope, credible, and valid),
+it is likely that the development team does not have time to address every
+report at the moment it arrives. Thus, if a report is found to be valid,
+the next question is how to allocate resources to the report.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M72 88a56 56 0 1 1 112 0 56 56 0 1 1-112 0m-8 157.7c-10 11.2-16 26.1-16 42.3s6 31.1 16 42.3v-84.7zm144.4-49.3C178.7 222.7 160 261.2 160 304c0 34.3 12 65.8 32 90.5V416c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32v-26.8C26.2 371.2 0 332.7 0 288c0-61.9 50.1-112 112-112h32c24 0 46.2 7.5 64.4 20.3zM448 416v-21.5c20-24.7 32-56.2 32-90.5 0-42.8-18.7-81.3-48.4-107.7C449.8 183.5 472 176 496 176h32c61.9 0 112 50.1 112 112 0 44.7-26.2 83.2-64 101.2V416c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32m8-328a56 56 0 1 1 112 0 56 56 0 1 1-112 0m120 157.7v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zM320 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128m-80 272c0 16.2 6 31 16 42.3v-84.7c-10 11.3-16 26.1-16 42.3zm144-42.3v84.7c10-11.3 16-26.1 16-42.3s-6-31.1-16-42.3zm64 42.3c0 44.7-26.2 83.2-64 101.2V448c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-42.8c-37.8-18-64-56.5-64-101.2 0-61.9 50.1-112 112-112h32c61.9 0 112 50.1 112 112"/></svg></span> <a href="../../howto/coordination/mpcvd/">Multiparty <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></a></p>
+<hr />
+<p>Many products today are not developed by a single organization.
+Instead, they are assembled from components sourced from other
+organizations. Vulnerabilities in these components can have far-reaching
+impacts and require coordination among multiple parties to resolve.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 5.5a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2m-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 22 13v-2c-1.76.03-3.4-.89-4.3-2.4l-1-1.6c-.36-.6-1-1-1.7-1-.3 0-.5.1-.8.1L9 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2zM4 9a1 1 0 0 1-1-1 1 1 0 0 1 1-1h3v2zm1-4a1 1 0 0 1-1-1 1 1 0 0 1 1-1h5v2zm-2 8a1 1 0 0 1-1-1 1 1 0 0 1 1-1h4v2z"/></svg></span> <a href="../../howto/coordination/response_pacing/">Response Pacing and Synchronization</a></p>
+<hr />
+<p>Problems can arise when the multiple parties involved in <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> function at
+different operational tempos. Different organizations have different
+priorities and development schedules, which can lead to some parties
+wanting to move faster than others.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .4-.23.74-.56.9-.98.49-1.87 1.12-2.67 1.85-.17.18-.42.29-.67.29-.3 0-.55-.12-.73-.3L.29 13.08a1 1 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.77 7.46 7 12 7s8.66 1.77 11.71 4.67c.18.18.29.43.29.71 0 .27-.11.52-.29.7l-2.48 2.48c-.18.18-.43.3-.73.3a.98.98 0 0 1-.68-.29c-.79-.73-1.68-1.36-2.66-1.85a1 1 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9"/></svg></span> <a href="../../howto/coordination/somebody_stops_replying/">Somebody Stops Replying</a></p>
+<hr />
+<p>Sometimes one of the parties involved in a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> effort will stop
+responding. Often, this is simply a reflection of priorities and
+attention shifting elsewhere rather than intentional behavior. It's
+usually best to give the benefit of the doubt and keep trying to
+reestablish contact if one of the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> participants goes unresponsive.</p>
+</li>
+</ul>
+</div>
+<h4 id="embargoes-in-coordinated-vulnerability-disclosure">Embargoes in Coordinated Vulnerability Disclosure</h4>
+<p>Embargoes are a common tool in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process, but they can be tricky to manage.
+This section provides some advice on how to handle embargoes effectively, even when things don't go as planned.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.7 7c-.3.4-.7.7-.7 1s.3.6.6 1c.5.5 1 .9.9 1.4 0 .5-.5 1-1 1.5L17.4 16 16 14.7l4.2-4.2-1-1-1.4 1.4L14 7.1l4-3.8c.4-.4 1-.4 1.4 0l2.3 2.3c.4.4.4 1.1 0 1.4M4 17.2l9.6-9.6 3.7 3.8L7.8 21H4zM8 5v-.5C8 3.1 6.9 2 5.5 2S3 3.1 3 4.5V5c-.6 0-1 .4-1 1v4c0 .6.4 1 1 1h5c.6 0 1-.4 1-1V6c0-.6-.4-1-1-1M7 5H4v-.5C4 3.7 4.7 3 5.5 3S7 3.7 7 4.5z"/></svg></span> <a href="../../howto/coordination/maintaining_secrecy/">Maintaining Pre-Disclosure Secrecy</a></p>
+<hr />
+<p>The more parties involved in a case, and the longer the embargo period
+lasts, the more likely a leak becomes.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a7 7 0 0 1-7-7 7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7m7.03-12.61 1.42-1.42c-.45-.51-.9-.97-1.41-1.41L17.62 6c-1.55-1.26-3.5-2-5.62-2a9 9 0 0 0-9 9 9 9 0 0 0 9 9c5 0 9-4.03 9-9 0-2.12-.74-4.07-1.97-5.61M11 14h2V8h-2m4-7H9v2h6z"/></svg></span> <a href="../../howto/coordination/disclosure_timing/">Disclosure Timing</a></p>
+<hr />
+<p>Complicated vulnerabilities usually take longer to fix.
+    Larger cases involving more parties, more products, or more complex
+    supply chains also tend to take longer to resolve, even if the
+    vulnerabilities themselves are relatively simple.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 17H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h12v2H4v12h7v-2l4 3-4 3zm8 4V7H8v6H6V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2h2v2z"/></svg></span> <a href="../../howto/coordination/independent_discovery/">Independent Discovery</a></p>
+<hr />
+<p>If one person can find a vulnerability, somebody else can, too.
+When multiple parties independently discover the same vulnerability, it
+can complicate the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 5v8h2v-2h6l2-2-2-2H4V5zm18 0v2h-8l2 2-2 2h8v2h2V5zm-8 8s-2 2.17-2 3.5a2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-1.33-2-3.5-2-3.5"/></svg></span> <a href="../../howto/coordination/leaks/">Intentional or Accidental Leaks</a></p>
+<hr />
+<p>You might find
+ information you thought was shared in confidence showing up in some
+ non-confidential location. It might be a simple misunderstanding,
+ mismatched expectations, or in rare cases, a malicious act.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.66 11.2c-.23-.3-.51-.56-.77-.82-.67-.6-1.43-1.03-2.07-1.66C11.33 7.26 11 4.85 11.95 3c-.95.23-1.78.75-2.49 1.32-2.59 2.08-3.61 5.75-2.39 8.9.04.1.08.2.08.33 0 .22-.15.42-.35.5-.23.1-.47.04-.66-.12a.6.6 0 0 1-.14-.17c-1.13-1.43-1.31-3.48-.55-5.12C3.78 10 2.87 12.3 3 14.47c.06.5.12 1 .29 1.5.14.6.41 1.2.71 1.73 1.08 1.73 2.95 2.97 4.96 3.22 2.14.27 4.43-.12 6.07-1.6 1.83-1.66 2.47-4.32 1.53-6.6l-.13-.26c-.21-.46-.77-1.26-.77-1.26m-3.16 6.3c-.28.24-.74.5-1.1.6-1.12.4-2.24-.16-2.9-.82 1.19-.28 1.9-1.16 2.11-2.05.17-.8-.15-1.46-.28-2.23-.12-.74-.1-1.37.17-2.06.19.38.39.76.63 1.06.77 1 1.98 1.44 2.24 2.8.04.14.06.28.06.43.03.82-.33 1.72-.93 2.27M21 13h-2V7h2zm0 4h-2v-2h2z"/></svg></span> <a href="../../howto/coordination/active_exploitation/">Active Exploitation</a></p>
+<hr />
+<p>If evidence comes to light that a vulnerability is being exploited in
+ the wild, that is usually a strong indication to accelerate the
+ disclosure timeline.</p>
+</li>
+</ul>
+</div>
+<h4 id="complications-in-coordinated-vulnerability-disclosure">Complications in Coordinated Vulnerability Disclosure</h4>
+<p>Other complications can arise during the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process.
+This section provides some advice on how to handle these issues effectively.
+A summary of the advice in this section, along with a number of other scenarios can be found in <a href="../../howto/coordination/cvd_recipes/">Troubleshooting <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></a>.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M80 96a48 48 0 1 0 0-96 48 48 0 1 0 0 96m-16 32c-35.3 0-64 28.7-64 64v128c0 17.7 14.3 32 32 32 9.8 0 18.5-4.4 24.4-11.2l24 144.5c2.9 17.4 19.4 29.2 36.8 26.3s29.2-19.4 26.3-36.8L123.1 352h15.7l30 134.9c3.8 17.3 20.9 28.1 38.2 24.3s28.1-20.9 24.3-38.2L174 215l116.3 53.8c.5.3 1.1.5 1.6.7 8.6 3.6 18 3.1 25.9-.7 3.4-1.6 6.6-3.9 9.3-6.7 3.1-3.2 5.5-7 7.1-11.4.1-.3.2-.7.3-1l2.5-7.5c5.7-17.1 18.3-30.9 34.7-38.2l8-3.5c1-.4 1.9-.8 2.9-1.2l-16.9 63.5c-5.6 21.1-.1 43.6 14.7 59.7l70.7 77.1 22 88.1c4.3 17.1 21.7 27.6 38.8 23.3s27.6-21.7 23.3-38.8l-23-92.1c-1.9-7.8-5.8-14.9-11.2-20.8l-49.5-54 19.3-65.5 9.6 23c4.4 10.6 12.5 19.3 22.8 24.5l26.7 13.3c15.8 7.9 35 1.5 42.9-14.3s1.5-35-14.3-42.9L537 232.7l-15.3-36.8c-17.2-41.1-57.4-67.9-102-67.9-22.8 0-45.3 4.8-66.1 14l-8 3.5a128.9 128.9 0 0 0-58.1 51.6l-130.2-60.2c-12.6-5.9-26.4-8.9-40.3-8.9zm400-32a48 48 0 1 0 0-96 48 48 0 1 0 0 96M349.7 335.6l-25 62.4-59.4 59.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l61.7-61.7c4.6-4.6 8.2-10.1 10.6-16.1l14.5-36.2-40.7-44.4c-2.5-2.7-4.8-5.6-7-8.6z"/></svg></span> <a href="../../howto/coordination/relationships_sideways/">Relationships that Go Sideways</a></p>
+<hr />
+<p>When relationships go sideways in a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process, it can be a real problem.
+The process can stall, or worse, the vulnerability can be disclosed in a way that is harmful to users.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-4h3l5 4V4zm9.5 4c0 1.71-.96 3.26-2.5 4V8c1.53.75 2.5 2.3 2.5 4"/></svg></span> <a href="../../howto/coordination/hype/">Hype, Marketing, and Unwanted Attention</a></p>
+<hr />
+<p>Is a branded vulnerability more dangerous than one without?
+Not in any technical sense, no. Instead, what it does is
+draw additional attention&mdash;which can lead to vendors being
+forced to adjust the priority of the vulnerability cases they're
+working on and allocate resources toward addressing whatever
+vulnerability is getting the hype.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M7 8h2v4H8V9H7zm3 9v1H7v-.92L9 15H7v-1h2.25c.41 0 .75.34.75.75 0 .2-.08.39-.21.52L8.12 17zm1-13c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1m6 13h-5v-2h5zm0-6h-5V9h5z"/></svg></span> <a href="../../howto/coordination/cvd_recipes/">Troubleshooting Coordinated Vulnerability Disclosure</a></p>
+<hr />
+<p>We have compiled a list of common problems that can arise during the Coordinated Vulnerability Disclosure (<abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>) process.
+Each problem identified is accompanied by a description intended to help the reader diagnose the problem.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12a2 2 0 0 0 2 2h4l4 4 4-4h4c1.11 0 2-.89 2-2V4a2 2 0 0 0-2-2m-9.54 12-3.5-3.5 1.41-1.42 2.09 2.09L15.64 6l1.41 1.41z"/></svg></span> <a href="../../howto/coordination/general_tips/">What To Do When Things Go Wrong</a></p>
+<hr />
+<p>While we can't tell you what to do in every possible combination of
+contingencies that may arise in the <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process, we can suggest a few
+guidelines to help you navigate the complexity.</p>
+</li>
+</ul>
+</div>
+<h3 id="ongoing-coordination-operations">Ongoing Coordination Operations</h3>
+<p>Participating in a <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process over time requires a set of tools and
+practices in order to be successful. In this section, we outline a few
+tools of the trade, and consider common operational security and
+personnel management issues.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21.71 20.29-1.42 1.42a1 1 0 0 1-1.41 0L7 9.85A3.8 3.8 0 0 1 6 10a4 4 0 0 1-3.78-5.3l2.54 2.54.53-.53 1.42-1.42.53-.53L4.7 2.22A4 4 0 0 1 10 6a3.8 3.8 0 0 1-.15 1l11.86 11.88a1 1 0 0 1 0 1.41M2.29 18.88a1 1 0 0 0 0 1.41l1.42 1.42a1 1 0 0 0 1.41 0l5.47-5.46-2.83-2.83M20 2l-4 2v2l-2.17 2.17 2 2L18 8h2l2-4Z"/></svg></span> <strong>Tooling</strong></p>
+<hr />
+<ul>
+<li><a href="../../howto/operation/secure_comms/">Secure Communications</a></li>
+<li><a href="../../howto/operation/contact_management/">Contact Management</a></li>
+<li><a href="../../howto/operation/case_tracking/">Case Tracking</a></li>
+</ul>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M208 64a48 48 0 1 1 96 0 48 48 0 1 1-96 0M9.8 214.8c5.1-12.2 19.1-18 31.4-12.9l19.5 8.1 22.9-38.1C99.9 144.6 129.3 128 161 128c51.4 0 97 32.9 113.3 81.7l34.6 103.7 79.3 33.1 34.2-45.6c6.4-8.5 16.6-13.3 27.2-12.8s20.3 6.4 25.8 15.5l96 160c5.9 9.9 6.1 22.2.4 32.2S555.5 512 544 512H288c-11.1 0-21.4-5.7-27.2-15.2s-6.4-21.2-1.4-31.1l16-32c5.4-10.8 16.5-17.7 28.6-17.7h32l22.5-30L22.8 246.2c-12.2-5.1-18-19.1-12.9-31.4zm82.8 91.8 112 48c11.8 5 19.4 16.6 19.4 29.4v96c0 17.7-14.3 32-32 32s-32-14.3-32-32v-74.9l-60.6-26-37 111c-5.6 16.8-23.7 25.8-40.5 20.2s-25.8-23.7-20.3-40.4l48-144 11-33z"/></svg></span> <strong>Practices</strong></p>
+<hr />
+<ul>
+<li><a href="../../howto/operation/technical_analysis/">Technical Analysis</a></li>
+<li><a href="../../howto/operation/monitoring/">Monitoring</a></li>
+<li><a href="../../howto/operation/opsec/">Operational Security</a></li>
+<li><a href="../../howto/operation/staffing/">Staffing Considerations</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Process Improvement is Key Principle of <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr></p>
+<p>See also <a href="../../topics/principles/process_improvement/">Process Improvement</a> for more 
+about how to improve your <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> process over time.</p>
+</div>
+<!-- 
+## Principles of Coordinated Vulnerability Disclosure
+
+Over the years, the CERT/CC has identified a number of principles that guide our efforts in coordinating vulnerability disclosures and which
+seem to be present in many successful CVD programs.
+These principles include the following:
+
+<div class="grid cards" markdown>
+
+- :material-safety-goggles: [Reduce Harm](../topics/principles/reduce_harm.md)
+
+    ---
+    At its core, harm reduction with respect to vulnerable software is about
+    balancing the ability for system defenders to take action while avoiding
+    an increase in attacker advantage.
+
+- :fontawesome-solid-handshake-angle: [Presume Benevolence](../topics/principles/presume_benevolence.md)
+
+    ---
+    In terms of the CVD process, we
+    have found that it is usually best to assume that any individual who has
+    taken the time and effort to reach out to a vendor or a coordinator to
+    report an issue is likely benevolent and sincerely wishes to reduce the
+    risk posed by the vulnerability.
+
+- :material-sail-boat: [Avoid Surprise](../topics/principles/avoid_surprise.md)
+
+    ---
+    As with most situations in which multiple parties are engaged in a
+    potentially stressful and contentious negotiation, surprise tends to
+    increase the risk of a negative outcome.
+
+- :fontawesome-solid-ice-cream: [Incentivize Desired Behavior](../topics/principles/incentivize_behavior.md)
+
+    ---
+    Not everyone shares the same values, concerns, perspectives, or even
+    ethical foundations, so it's not reasonable to expect everyone to play
+    by your rules. Keeping that in mind, we've found that it's usually
+    better to reward good behavior than try to punish bad behavior.
+
+- :material-ruler-square: [Ethical Considerations](../topics/principles/ethics.md)
+
+    ---
+    Various computing-related professional societies have established their
+    own codes of ethics. Each of these has some application to CVD.
+
+- :octicons-graph-16: [Process Improvement](../topics/principles/process_improvement.md)
+
+    ---
+    In reviewing their experience in the CVD process, participants should
+    capture ideas that worked well and note failures. This feedback can be
+    used to improve both the Software Development Lifecycle and the CVD
+    process itself.
+
+- :material-vector-triangle: [CVD is a Wicked Problem](../topics/principles/wicked_problem.md)
+
+    ---
+    The term *wicked problem* is used to describe a problem that
+        is difficult or impossible to solve because of incomplete, contradictory,
+        and changing requirements that are often difficult to recognize.
+
+</div>
+
+## Roles in Coordinated Vulnerability Disclosure
+
+Certain roles are critical to the Coordinated Vulnerability Disclosure
+process, as described in the following sections:
+
+<div class="grid cards" markdown>
+
+- :material-magnify: [**Finder (Discoverer)**](../topics/roles/finder.md) -- the individual or organization that identifies the vulnerability
+- :material-message-alert: [**Reporter**](../topics/roles/finder.md) -- the individual or organization that notifies the vendor of the vulnerability
+- :material-code-braces: [**Vendor**](../topics/roles/vendor.md) -- the individual or organization that created or maintains the product that is vulnerable
+- :material-server: [**Deployer**](../topics/roles/deployer.md) -- the individual or organization that must deploy a patch or take other remediation action
+- :material-arrow-decision: [**Coordinator**](../topics/roles/coordinator.md) -- an individual or organization that facilitates the coordinated response process
+- :octicons-people-16: [**Other Roles**](../topics/roles/other_roles.md) -- other roles that may be involved in the CVD process
+
+</div>
+
+!!! tip "Participants Can Play Multiple Roles"
+
+    It is possible and often the case that individuals and organizations
+    play multiple roles. For example, a cloud service provider might act as
+    both vendor and deployer, while a researcher might act as both finder
+    and reporter. A vendor may also be both a deployer and a coordinator. In
+    fact, the CERT/CC has played all five roles over time, although not
+    usually simultaneously.
+
+### Relationships Between Roles
+
+Although a more detailed description of the CVD process is provided in [Phases of CVD](../topics/phases/index.md), a simple sketch of the relationships
+between these roles is shown in the figure below.
+
+<pre class="mermaid"><code>---
+title: Coordination Relationships in CVD
+---
+flowchart TB
+    subgraph C[Coordination]
+        direction LR
+        subgraph A[Often&lt;br/&gt;Same&lt;br/&gt;Entity]
+            reporter([Reporter])
+            finder([Finder])
+        end
+        vendor([Vendor])
+        subgraph D[Sometimes&lt;br/&gt;Included]
+            coordinator([Coordinator])
+            deployer([Deployer])
+        end
+    end
+    public([Public])
+
+    finder &lt;--&gt; reporter
+    reporter &lt;--&gt; vendor
+    vendor &lt;-.-&gt; coordinator
+    reporter &lt;-.-&gt; coordinator
+    vendor &lt;-.-&gt; deployer
+    coordinator &lt;-.-&gt; deployer
+    reporter &lt;-.-&gt; deployer
+    C --&gt;|publish| public</code></pre>
+
+## Phases of Coordinated Vulnerability Disclosure
+
+Below, we adapt a version of the
+[ISO/IEC 30111:2019 Information technology&mdash;Security techniques&mdash;Vulnerability handling processes](https://www.iso.org/standard/69725.html){:target="_blank"}
+with more phases to better describe what we have seen at the CERT/CC
+
+<div class="grid cards" markdown>
+
+- :material-magnify: [**Discovery**](../topics/phases/discovery.md)
+
+    ---
+    A researcher (not necessarily an academic one) discovers a vulnerability by using one of numerous tools and processes.
+
+- :material-message-alert: [**Reporting**](../topics/phases/reporting.md)
+
+    ---
+    A researcher submits a vulnerability report to a software or product vendor, or a third-party coordinator if necessary.
+
+- :material-message-check: [**Validation**](../topics/phases/validation.md) and :material-format-list-numbered: [**Prioritization**](../topics/phases/prioritization.md)
+
+    ---
+    The analyst validates the report to ensure accuracy before action can be taken and prioritizes reports relative to others.
+
+- :material-code-block-braces: [**Remediation**](../topics/phases/remediation.md)
+
+    ---
+    A remediation plan (ideally a software patch, but could also be other mechanisms) is developed and tested.
+
+- :material-newspaper: [**Public Awareness**](../topics/phases/public_awareness.md)
+
+    ---
+    The vulnerability and its remediation plan is disclosed to the public.
+
+- :material-server-network: [**Deployment**](../topics/phases/deployment.md)
+
+    ---
+    The remediation is applied to deployed systems.
+
+</div>
+
+!!! info "Vulnerability Handling Process Models"
+
+    There have been a number of proposed models of the CVD process that have slightly varying phases. Some of the most notable include:
+
+    - 2002 Christey and Wysopal [Responsible Vulnerability Disclosure Process](https://datatracker.ietf.org/doc/draft-christey-wysopal-vuln-disclosure/){:target="_blank"}
+    - 2004 National Infrastructure Advisory Council [Vulnerability Disclosure Framework](https://www.dhs.gov/xlibrary/assets/vdwgreport.pdf){:target="_blank"}
+    - 2018 ISO/IEC 29147:2018 [Information technology -- Security techniques -- Vulnerability disclosure](https://www.iso.org/standard/72311.html){:target="_blank"}
+    - 2019 ISO/IEC 30111:2019 [Information technology -- Security techniques -- Vulnerability handling processes](https://www.iso.org/standard/69725.html){:target="_blank"}
+
+### Who Does What?
+
+Extending the diagram from the [Roles in CVD](../topics/roles/index.md) page,
+we can see how the roles interact in the CVD process.
+
+<pre class="mermaid"><code>---
+title: CVD Role Relationships
+---
+flowchart TB
+    subgraph C[Coordination]
+        direction LR
+    subgraph A[Often Same Entity]
+        Reporter([Reporter])
+        Finder([Finder])
+    end
+    Vendor([Vendor])
+    subgraph B[Sometimes Included]
+        Coordinator([Coordinator])
+        Deployer([Deployer])
+    end
+
+    end
+
+    Finder --&gt;|shares vul&lt;br/&gt;info with| Reporter
+    Reporter --&gt;|reports&lt;br/&gt;vul to| Vendor
+    Reporter -.-&gt;|provides vul&lt;br/&gt;info to| Deployer
+    Reporter -.-&gt;|reports&lt;br/&gt;vul to| Coordinator
+
+    Vendor --&gt;|coordinates&lt;br/&gt;with| Reporter
+    Vendor -.-&gt;|coordinates&lt;br/&gt;with| Coordinator
+    Vendor --&gt;|provides vul info&lt;br/&gt;and/or patch to| Deployer
+
+    Coordinator -.-&gt;|coordinates&lt;br/&gt;with| Vendor
+    Coordinator -.-&gt;|coordinates&lt;br/&gt;with| Reporter
+    Coordinator -.-&gt;|provides vul&lt;br/&gt;info to| Deployer
+
+    Deployer --&gt;|provides&lt;/br&gt;feedback to| Vendor
+
+    C --&gt;|publish| Public([Public])</code></pre>
+
+A mapping of CVD phases to CVD roles is provided in the following table.
+
+| Role &rarr;<br/>Phases &darr; | Finder                | Reporter                                        | Vendor                                         | Coordinator                                                   | Deployer                          |
+|-------------------------------|-----------------------|-------------------------------------------------|------------------------------------------------|---------------------------------------------------------------|-----------------------------------|
+| Discovery                     | Finds Vulnerabilities | -                                               | -                                              | -                                                             | -                                 |
+| Reporting                     | Prepares report       | Reports vuls to vendor(s) and/or coordinator(s) | Receives reports                               | Receives reports                                              | -                                 |
+| Validation                    | -                 | -                                               | Validates reports received                     | Validates reports received                                    | -                                 |
+| Prioritization               | -                     | -                                               | Prioritizes reports for response               | Prioritizes reports for response                              | Prioritizes fixes for deployment |
+| Remediation                   | -                     | Confirms fix                                    | Prepares patches, develops advice, workarounds | Coordinates multiparty response, develops advice, workarounds | -                                 |
+| Public Awareness              | Publishes advisory      | Publishes advisory                                | Publishes advisory                               | Publishes advisory                                               | Receives advisory                   |
+| Deployment                    | -                     | -                                               | -                                              | -                                                             | Deploys fix or mitigation         |
+
+## Preparation for Coordinating Vulnerability Disclosure
+
+Whether you're a security researcher, a vendor, or a coordinator,
+there are a few things you can do to prepare for a CVD process.
+This section provides some general advice on how to get ready for a CVD process,
+and how to make sure you're in a good position to handle any issues that might arise.
+
+<div class="grid cards" markdown>
+
+- :material-checkbox-multiple-marked-circle-outline: [Disclosure Choices](../howto/preparation/disclosure_choices.md)
+
+    ---
+    There are several options for how to disclose a vulnerability.
+    Each of these disclosure options have advantages and disadvantages.
+
+- :material-head-question: [Why Coordinate?](../howto/preparation/why_coordinate.md)
+
+    ---
+    The
+    public and especially users of vulnerable products deserve to be
+    informed about issues with those products and how the vendor handles
+    those issues. At the same time, disclosing such information without
+    review and mitigation only opens the public up to exploitation. The
+    ideal scenario occurs when everyone coordinates and cooperates to
+    protect the public.
+
+- :material-railroad-light: [Avoid Unnecessary Risk](../howto/preparation/avoid_risk.md)
+
+    ---
+    Looking for vulnerabilities in software and hardware is a critical part of
+    the security ecosystem. However, it is important to do so in a way that
+    minimizes the potential for harm to others.
+
+- :octicons-checklist-16: [Choosing a Disclosure Policy](../howto/preparation/choosing_policy.md)
+
+    ---
+    A well-defined policy
+    makes it clear what other participants in the CVD process can expect
+    when they engage with you and establishes good relationships between
+    finders, reporters, vendors, coordinators, and other stakeholders." end="
+
+- :material-graph: [Communication Topology](../howto/preparation/topology.md)
+
+    ---
+    The complexity of coordination problems increases rapidly as more
+    parties are involved in the coordination effort.
+    As a result, multiparty coordination using point-to-point
+    communications do not scale well.
+
+</div>
+
+## Initiating a Coordinated Vulnerability Disclosure Case
+
+Sometimes, the hardest part of CVD is getting started.
+You might know about a vulnerability, but not know how to reach the vendor.
+Or you might be having trouble getting the vendor to respond.
+This section provides some advice on how to get the ball rolling.
+
+<div class="grid cards" markdown>
+
+- :material-comment-alert: [Providing Useful Reports](../howto/initiation/useful_reports.md)
+
+    ---
+    Reporting a vulnerability requires that the vulnerability is
+    well-documented. This typically means providing high-quality and actionable
+    information to the vendor or coordinator.
+
+- :material-rolodex: [Finding Vendor Contacts](../howto/initiation/find_vendor_contact.md)
+
+    ---
+    Making initial contact with a vendor can sometimes be more difficult
+    than it should be.
+
+- :material-ghost: [Unresponsive Vendor](../howto/initiation/unresponsive_vendor.md)
+
+    ---
+    Sometimes, even when you can [find contact informaiont for the vendor](../howto/initiation/find_vendor_contact.md),
+    not all vendors have established processes for receiving vulnerability reports.
+
+- :material-slope-downhill: [Reduce Reporting Friction](../howto/initiation/reduce_reporting_friction.md)
+
+    ---
+    As a vendor, it is important to not treat reporters with suspicion or
+    hostility. It's likely they have important information about your
+    product, and they want to share it with you.
+
+</div>
+
+## Coordinating Vulnerability Disclosure
+
+Participating in a CVD process can be challenging.
+This section provides some advice on how to handle common issues that might arise during the coordination process.
+
+<div class="grid cards" markdown>
+
+- :material-help-network: [Reasons to Engage a Coordinator](../howto/coordination/coordinator_reasons.md)
+
+     ---
+    Reporter experience, capacity, and the number or nature of vendors
+    involved can all play a role in determining whether a coordinator is
+    needed. In addition, disputes between reporters and vendors, or the
+    potential for major infrastructure impacts, can also necessitate the
+    involvement of a coordinator.
+
+- :material-stamper: [Validation](../howto/coordination/validation.md)
+
+    ---
+    Not all reports are actionable. Some reports may under-specify the
+    problem, making it difficult or impossible to reproduce. Some may
+    contain irrelevant details. Some will be well written and concise, but
+    many will not. Some reports could describe problems that are already
+    known or for which a fix is already in the pipeline.
+
+- :material-sort: [Prioritization](../howto/coordination/prioritization.md)
+
+    ---
+    Even for the reports a vendor accepts as [valid](../howto/coordination/validation.md) (in scope, credible, and valid),
+    it is likely that the development team does not have time to address every
+    report at the moment it arrives. Thus, if a report is found to be valid,
+    the next question is how to allocate resources to the report.
+
+- :fontawesome-solid-people-group: [Multiparty CVD](../howto/coordination/mpcvd.md)
+
+    ---
+    Many products today are not developed by a single organization.
+    Instead, they are assembled from components sourced from other
+    organizations. Vulnerabilities in these components can have far-reaching
+    impacts and require coordination among multiple parties to resolve.
+
+- :material-run-fast: [Response Pacing and Synchronization](../howto/coordination/response_pacing.md)
+
+    ---
+    Problems can arise when the multiple parties involved in CVD function at
+    different operational tempos. Different organizations have different
+    priorities and development schedules, which can lead to some parties
+    wanting to move faster than others.
+
+- :material-phone-hangup: [Somebody Stops Replying](../howto/coordination/somebody_stops_replying.md)
+
+    ---
+    Sometimes one of the parties involved in a CVD effort will stop
+    responding. Often, this is simply a reflection of priorities and
+    attention shifting elsewhere rather than intentional behavior. It's
+    usually best to give the benefit of the doubt and keep trying to
+    reestablish contact if one of the CVD participants goes unresponsive.
+
+</div>
+
+### Embargoes in Coordinated Vulnerability Disclosure
+
+Embargoes are a common tool in the CVD process, but they can be tricky to manage.
+This section provides some advice on how to handle embargoes effectively, even when things don't go as planned.
+
+<div class="grid cards" markdown>
+
+- :material-pen-lock: [Maintaining Pre-Disclosure Secrecy](../howto/coordination/maintaining_secrecy.md)
+
+    ---
+    The more parties involved in a case, and the longer the embargo period
+    lasts, the more likely a leak becomes.
+
+- :material-timer-outline: [Disclosure Timing](../howto/coordination/disclosure_timing.md)
+
+    ---
+    Complicated vulnerabilities usually take longer to fix.
+        Larger cases involving more parties, more products, or more complex
+        supply chains also tend to take longer to resolve, even if the
+        vulnerabilities themselves are relatively simple.
+
+- :material-content-duplicate: [Independent Discovery](../howto/coordination/independent_discovery.md)
+
+    ---
+    If one person can find a vulnerability, somebody else can, too.
+    When multiple parties independently discover the same vulnerability, it
+    can complicate the CVD process.
+
+- :material-pipe-leak: [Intentional or Accidental Leaks](../howto/coordination/leaks.md)
+
+     ---
+     You might find
+     information you thought was shared in confidence showing up in some
+     non-confidential location. It might be a simple misunderstanding,
+     mismatched expectations, or in rare cases, a malicious act.
+
+- :material-fire-alert: [Active Exploitation](../howto/coordination/active_exploitation.md)
+
+     ---
+     If evidence comes to light that a vulnerability is being exploited in
+     the wild, that is usually a strong indication to accelerate the
+     disclosure timeline.
+
+</div>
+
+### Complications in Coordinated Vulnerability Disclosure
+
+Other complications can arise during the CVD process.
+This section provides some advice on how to handle these issues effectively.
+A summary of the advice in this section, along with a number of other scenarios can be found in [Troubleshooting CVD](../howto/coordination/cvd_recipes.md).
+
+<div class="grid cards" markdown>
+
+- :fontawesome-solid-people-pulling: [Relationships that Go Sideways](../howto/coordination/relationships_sideways.md)
+
+    ---
+    When relationships go sideways in a CVD process, it can be a real problem.
+    The process can stall, or worse, the vulnerability can be disclosed in a way that is harmful to users.
+
+- :material-bullhorn: [Hype, Marketing, and Unwanted Attention](../howto/coordination/hype.md)
+
+    ---
+    Is a branded vulnerability more dangerous than one without?
+    Not in any technical sense, no. Instead, what it does is
+    draw additional attention&mdash;which can lead to vendors being
+    forced to adjust the priority of the vulnerability cases they're
+    working on and allocate resources toward addressing whatever
+    vulnerability is getting the hype.
+
+- :material-clipboard-list: [Troubleshooting Coordinated Vulnerability Disclosure](../howto/coordination/cvd_recipes.md)
+
+    ---
+    We have compiled a list of common problems that can arise during the Coordinated Vulnerability Disclosure (CVD) process.
+    Each problem identified is accompanied by a description intended to help the reader diagnose the problem.
+
+- :material-tooltip-check: [What To Do When Things Go Wrong](../howto/coordination/general_tips.md)
+
+    ---
+    While we can't tell you what to do in every possible combination of
+    contingencies that may arise in the CVD process, we can suggest a few
+    guidelines to help you navigate the complexity.
+
+</div>
+
+## Ongoing Coordination Operations
+
+Participating in a CVD process over time requires a set of tools and
+practices in order to be successful. In this section, we outline a few
+tools of the trade, and consider common operational security and
+personnel management issues.
+
+<div class="grid cards" markdown>
+
+- :material-tools: **Tooling**
+
+    ---
+  - [Secure Communications](../howto/operation/secure_comms.md)
+  - [Contact Management](../howto/operation/contact_management.md)
+  - [Case Tracking](../howto/operation/case_tracking.md)
+
+- :fontawesome-solid-person-digging: **Practices**
+
+    ---
+  - [Technical Analysis](../howto/operation/technical_analysis.md)
+  - [Monitoring](../howto/operation/monitoring.md)
+  - [Operational Security](../howto/operation/opsec.md)
+  - [Staffing Considerations](../howto/operation/staffing.md)
+
+</div>  
+
+!!! tip "Process Improvement is Key Principle of CVD"
+
+    See also [Process Improvement](../topics/principles/process_improvement.md) for more 
+    about how to improve your CVD process over time.
+
+-->
+<h2 id="cvd-reference-information"><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> Reference Information</h2>
+<p>We have assembled a few resources to help you dig deeper into Coordinated Vulnerability Disclosure (<abbr title="Coordinated Vulnerability Disclosure">CVD</abbr>) and related topics.
+These resources include templates, standards, and other materials that can help you understand and implement <abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> in your organization.</p>
+<div class="grid cards">
+<ul>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M2.5 1.75v11.5c0 .138.112.25.25.25h3.17a.75.75 0 0 1 0 1.5H2.75A1.75 1.75 0 0 1 1 13.25V1.75C1 .784 1.784 0 2.75 0h8.5C12.216 0 13 .784 13 1.75v7.736a.75.75 0 0 1-1.5 0V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25m13.274 9.537zl-4.557 4.45a.75.75 0 0 1-1.055-.008l-1.943-1.95a.75.75 0 0 1 1.062-1.058l1.419 1.425 4.026-3.932a.75.75 0 1 1 1.048 1.074M4.75 4h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5M4 7.75A.75.75 0 0 1 4.75 7h2a.75.75 0 0 1 0 1.5h-2A.75.75 0 0 1 4 7.75"/></svg></span> <a href="https://certcc.github.io/certcc_disclosure_policy/"><abbr title="CERT Coordination Center, a part of the Software Engineering Institute at Carnegie Mellon University">CERT/CC</abbr> Vulnerability Disclosure Policy</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5h3l-1.5 2zM5 2h14a2 2 0 0 1 2 2v16c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2m0 2v4h14V4zm0 16h14V10H5zm2-8h10v2H7zm0 4h10v2H7z"/></svg></span> <a href="../../reference/simple_vrf/">Basic Vulnerability Reporting Form</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2M5 7h5v6H5zm14 10H5v-2h14zm0-4h-7v-2h7zm0-4h-7V7h7z"/></svg></span> <a href="../../reference/simple_advisory/">Basic Advisory Format</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 7v14h14v2H4c-1.1 0-2-.9-2-2V7zm8.8 8.35-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4zM20 3c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h3.18C11.6 1.84 12.7 1 14 1s2.4.84 2.82 2zm-6 0c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1m-4 4V5H8v12h12V5h-2v2z"/></svg></span> <a href="../../reference/policy_templates/">Disclosure Policy Resources</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg></span> <a href="../../reference/resources/"><abbr title="Coordinated Vulnerability Disclosure">CVD</abbr> Resources and Standards</a></li>
+</ul>
+</div>
+<!-- 
+Try to keep these alphabetized.
+However, if you add an acronym that is a subset of another acronym,
+add the longer string first. (E.g., CERT/CC before CERT.) The matching
+stops after the first match is found.
+-->
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Introduction">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Introduction
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cvd_is_a_process/" class="md-footer__link md-footer__link--next" aria-label="Next: Coordinated Vulnerability Disclosure is a Process, Not an Event">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Coordinated Vulnerability Disclosure is a Process, Not an Event
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Copyright and theme information -->
+	<div style="font-size: small">	
+
+		<p class="copyright">
+		Copyright 
+		&copy; <span id="footerDate"></span> 
+		Carnegie Mellon University</p>
+
+		<script>
+			 var today = new Date();
+			 yyyy = today.getFullYear();
+			 document.getElementById('footerDate').innerHTML = yyyy;
+		</script>
+
+		CERT®, Carnegie Mellon® and CERT Coordination Center® are registered in the
+		U.S. Patent and Trademark Office by Carnegie Mellon University.
+		<br/><a href="#__consent">Change cookie settings</a>
+		<br/><a href="https://www.sei.cmu.edu/legal/index.cfm">Legal</a>
+		<br/><a href="https://www.sei.cmu.edu/legal/privacy-notice/index.cfm">Privacy Notice</a>
+		<br/>Made with
+    <a
+      href="https://squidfunk.github.io/mkdocs-material/"
+      target="_blank" rel="noopener"
+    >
+      Material for MkDocs
+    </a>
+
+	</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/CERTCC/CERT-Guide-to-CVD/discussions" target="_blank" rel="noopener" title="CERT-Guide-to-CVD Community Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M88.2 309.1c9.8-18.3 6.8-40.8-7.5-55.8C59.4 230.9 48 204 48 176c0-63.5 63.8-128 160-128s160 64.5 160 128-63.8 128-160 128c-13.1 0-25.8-1.3-37.8-3.6-10.4-2-21.2-.6-30.7 4.2q-6.15 3.15-12.6 6c-16 7.2-32.9 13.5-49.9 18 2.8-4.6 5.4-9.1 7.9-13.6 1.1-1.9 2.2-3.9 3.2-5.9zM208 352c114.9 0 208-78.8 208-176S322.9 0 208 0 0 78.8 0 176c0 41.8 17.2 80.1 45.9 110.3-.9 1.7-1.9 3.5-2.8 5.1-10.3 18.4-22.3 36.5-36.6 52.1-6.6 7-8.3 17.2-4.6 25.9C5.8 378.3 14.4 384 24 384c43 0 86.5-13.3 122.7-29.7 4.8-2.2 9.6-4.5 14.2-6.8 15.1 3 30.9 4.5 47.1 4.5m224 128c16.2 0 31.9-1.6 47.1-4.5 4.6 2.3 9.4 4.6 14.2 6.8C529.5 498.7 573 512 616 512c9.6 0 18.2-5.7 22-14.5s2-19-4.6-25.9c-14.2-15.6-26.2-33.7-36.6-52.1-.9-1.7-1.9-3.4-2.8-5.1 28.8-30.3 46-68.6 46-110.4 0-94.4-87.9-171.5-198.2-175.8 4.1 15.2 6.2 31.2 6.2 47.8v.6c87.2 6.7 144 67.5 144 127.4 0 28-11.4 54.9-32.7 77.2-14.3 15-17.3 37.6-7.5 55.8 1.1 2 2.2 4 3.2 5.9 2.5 4.5 5.2 9 7.9 13.6-17-4.5-33.9-10.7-49.9-18q-6.45-2.85-12.6-6c-9.5-4.8-20.3-6.2-30.7-4.2-12.1 2.4-24.8 3.6-37.8 3.6-61.7 0-110-26.5-136.8-62.3-16 5.4-32.8 9.4-50 11.8C279 439.8 350 480 432 480"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/CERTCC/CERT-Guide-to-CVD/issues/new?template=question.md" target="_blank" rel="noopener" title="Ask a Question" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-7 12h-2v-2h2zm1.8-5c-.3.4-.7.6-1.1.8-.3.2-.4.3-.5.5-.2.2-.2.4-.2.7h-2c0-.5.1-.8.3-1.1.2-.2.6-.5 1.1-.8.3-.1.5-.3.6-.5s.2-.5.2-.7c0-.3-.1-.5-.3-.7s-.5-.3-.8-.3-.5.1-.7.2q-.3.15-.3.6h-2c.1-.7.4-1.3.9-1.7s1.2-.5 2.1-.5 1.7.2 2.2.6.8 1 .8 1.7q.15.6-.3 1.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/CERTCC/CERT-Guide-to-CVD/issues/new?template=bug_report.md" target="_blank" rel="noopener" title="Report a Problem" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M256 0c53 0 96 43 96 96v3.6c0 15.7-12.7 28.4-28.4 28.4H188.5c-15.7 0-28.4-12.7-28.4-28.4V96c0-53 43-96 96-96zM41.4 105.4c12.5-12.5 32.8-12.5 45.3 0l64 64c.7.7 1.3 1.4 1.9 2.1 14.2-7.3 30.4-11.4 47.5-11.4h112c17.1 0 33.2 4.1 47.5 11.4.6-.7 1.2-1.4 1.9-2.1l64-64c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-64 64c-.7.7-1.4 1.3-2.1 1.9 6.2 12 10.1 25.3 11.1 39.5h64.3c17.7 0 32 14.3 32 32s-14.3 32-32 32h-64c0 24.6-5.5 47.8-15.4 68.6q3.3 1.95 6 4.8l64 64c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-63.1-63.1c-24.5 21.8-55.8 36.2-90.3 39.6V240c0-8.8-7.2-16-16-16s-16 7.2-16 16v239.2c-34.5-3.4-65.8-17.8-90.3-39.6l-63.1 63c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l64-64c1.9-1.9 3.9-3.4 6-4.8C101.5 367.8 96 344.6 96 320H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h64.3c1.1-14.1 5-27.5 11.1-39.5-.7-.6-1.4-1.2-2.1-1.9l-64-64c-12.5-12.5-12.5-32.8 0-45.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/CERTCC/CERT-Guide-to-CVD/issues/new?template=feature_request.md" target="_blank" rel="noopener" title="Request a Feature" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6a6 6 0 0 1 6 6c0 2.22-1.21 4.16-3 5.2V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1.8c-1.79-1.04-3-2.98-3-5.2a6 6 0 0 1 6-6m2 15v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1zm6-10h3v2h-3zM1 11h3v2H1zM13 1v3h-2V1zM4.92 3.5l2.13 2.14-1.42 1.41L3.5 4.93zm12.03 2.13 2.12-2.13 1.43 1.43-2.13 2.12z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/CERTCC/CERT-Guide-to-CVD" target="_blank" rel="noopener" title="CERTCC/CERT-Guide-to-CVD on Github" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:cert@cert.org?subject=CERT-Guide-to-CVD%20Feedback" target="_blank" rel="noopener" title="Email CERT/CC" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M64 112c-8.8 0-16 7.2-16 16v22.1l172.5 141.6c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16zM48 212.2V384c0 8.8 7.2 16 16 16h384c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0zM0 128c0-35.3 28.7-64 64-64h384c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.sei.cmu.edu/" target="_blank" rel="noopener" title="Software Engineering Institute" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1v16.2c0 22.1-17.9 40-40 40h-16c-1.1 0-2.2 0-3.3-.1-1.4.1-2.8.1-4.2.1L416 512h-24c-22.1 0-40-17.9-40-40v-88c0-17.7-14.3-32-32-32h-64c-17.7 0-32 14.3-32 32v88c0 22.1-17.9 40-40 40h-55.9c-1.5 0-3-.1-4.5-.2-1.2.1-2.4.2-3.6.2h-16c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9.1-2.8v-69.7h-32c-18 0-32-14-32-32.1 0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7l255.4 224.5c8 7 12 15 11 24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>About our use of cookies on this site</h4>
+<p>We use cookies to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.  See our <a href="https://www.sei.cmu.edu/legal/privacy-notice/index.cfm">Privacy Notice</a> for more.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked>
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link", "content.tooltips", "navigation.footer", "navigation.instant", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.prune", "navigation.indexes", "search.highlight", "search.suggest", "toc.follow", "toc.integrate"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../js/print-site.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+    
+  </body>
+</html>

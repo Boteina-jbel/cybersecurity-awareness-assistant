@@ -1,0 +1,103 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: cyber-assistant-backend
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:cyberassistant}
+    username: ${POSTGRES_USER:cyberadmin}
+    password: ${POSTGRES_PASSWORD:change_me_strong_postgres_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:placeholder-set-real-key-in-env}
+        chat:
+          options:
+            model: ${GEMINI_CHAT_MODEL:gemini-2.5-flash}
+            temperature: 0.2
+        embedding:
+          api-key: ${GEMINI_API_KEY:placeholder-set-real-key-in-env}
+          text:
+            options:
+              model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+              dimensions: ${GEMINI_EMBEDDING_DIMENSIONS:768}
+    vectorstore:
+      chroma:
+        client:
+          host: ${CHROMA_HOST:http://localhost}
+          port: ${CHROMA_PORT:8000}
+        tenant-name: ${CHROMA_TENANT:default_tenant}
+        database-name: ${CHROMA_DATABASE:default_database}
+        collection-name: ${CHROMA_COLLECTION:cybersecurity_knowledge}
+        initialize-schema: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:Y2hhbmdlX21lX3RvX2FfbG9uZ19yYW5kb21fMjU2Yml0X3NlY3JldF9rZXlfMjAyNg==}
+    access-token-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:1800}
+    refresh-token-expiration-seconds: ${JWT_REFRESH_EXPIRATION_SECONDS:604800}
+    issuer: cyber-assistant-api
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8081,http://localhost:19006}
+
+  rag:
+    top-k: ${RAG_TOP_K:5}
+    similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.55}
+    max-history-messages: ${RAG_MAX_HISTORY_MESSAGES:6}
+    chunk-size-tokens: ${RAG_CHUNK_SIZE_TOKENS:600}
+    chunk-overlap-tokens: ${RAG_CHUNK_OVERLAP_TOKENS:100}
+    chat-model-name: ${GEMINI_CHAT_MODEL:gemini-2.5-flash}
+    embedding-model-name: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+    embedding-dimensions: ${GEMINI_EMBEDDING_DIMENSIONS:768}
+
+  ingestion:
+    corpus-directory: ${CORPUS_DIRECTORY:../cybersecurity-knowledge-base}
+    manifest-filename: sources-manifest.json
+    uploads-directory: ${UPLOADS_DIRECTORY:./uploads}
+    max-upload-size-bytes: 15728640
+
+  admin-seed:
+    enabled: ${ADMIN_SEED_ENABLED:true}
+    email: ${ADMIN_SEED_EMAIL:admin@cyberassistant.local}
+    password: ${ADMIN_SEED_PASSWORD:ChangeMe!Admin2026}
+    full-name: ${ADMIN_SEED_NAME:System Administrator}

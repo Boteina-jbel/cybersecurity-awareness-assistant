@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "CyberGuard AI",
+    "slug": "cyberguard-ai-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#071426",
+    "splash": {
+      "backgroundColor": "#071426"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.project.cyberguardai"
+    },
+    "android": {
+      "package": "com.project.cyberguardai",
+      "adaptiveIcon": {
+        "backgroundColor": "#071426"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}
