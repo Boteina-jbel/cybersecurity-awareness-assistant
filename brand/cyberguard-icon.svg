@@ -2,25 +2,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
   <linearGradient id="badgeFill" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
-    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+    <stop offset="0" stop-color="#0A5C79"/>
+    <stop offset="1" stop-color="#07373F"/>
   </linearGradient>
   <linearGradient id="badgeFillLight" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
-    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+    <stop offset="0" stop-color="#BDECFB"/>
+    <stop offset="1" stop-color="#B6F2E2"/>
   </linearGradient>
   <linearGradient id="iconBg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#0B2740"/>
+    <stop offset="0" stop-color="#0E3452"/>
     <stop offset="0.55" stop-color="#071426"/>
     <stop offset="1" stop-color="#04101F"/>
   </linearGradient>
   <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.18"/>
-    <stop offset="0.6" stop-color="#00D4FF" stop-opacity="0.04"/>
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.22"/>
+    <stop offset="0.6" stop-color="#00D4FF" stop-opacity="0.05"/>
     <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<rect x="0" y="0" width="1024" height="1024" rx="0" fill="url(#iconBg)" stroke="none" stroke-width="1" opacity="1"/>
-<circle cx="512" cy="512" r="470" fill="url(#glow)"/>
-<circle cx="512" cy="512" r="329" fill="rgba(0,212,255,0.04)" stroke="rgba(0,212,255,0.26)" stroke-width="3.3000000000000003"/><rect x="228.2" y="228.2" width="567.6" height="567.6" rx="170.28" fill="url(#badgeFill)" stroke="rgba(0,212,255,0.85)" stroke-width="5.28" opacity="1"/><g transform="translate(512 517.676)" fill="none" stroke="#00D4FF" stroke-width="7.26" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -170.28 L139.62959999999998 -105.5736 V3.4056 C139.62959999999998 88.54560000000001 68.11200000000001 143.0352 0 170.28 C-68.11200000000001 143.0352 -139.62959999999998 88.54560000000001 -139.62959999999998 3.4056 V-105.5736 Z"/><path d="M-44.272800000000004 17.028000000000002 H44.272800000000004 V78.3288 H-44.272800000000004 Z M-25.541999999999998 17.028000000000002 V-10.2168 C-25.541999999999998 -47.6784 25.541999999999998 -47.6784 25.541999999999998 -10.2168 V17.028000000000002"/><circle cx="0" cy="51.083999999999996" r="9.3654" fill="#00D4FF" stroke="none"/></g>
+<rect x="0" y="0" width="1024" height="1024" rx="230.4" fill="url(#iconBg)" stroke="none" stroke-width="1" opacity="1"/><circle cx="512" cy="512" r="450.56" fill="url(#glow)"/><rect x="174.07999999999998" y="174.07999999999998" width="675.84" height="675.84" rx="189.23520000000002" fill="#073B4F" stroke="#00D4FF" stroke-width="14.336" opacity="1"/><g transform="translate(512 520.192)"><path d="M0 -194.56 L159.5392 -120.6272 V3.8912 C159.5392 101.1712 77.82400000000001 163.4304 0 194.56 C-77.82400000000001 163.4304 -159.5392 101.1712 -159.5392 3.8912 V-120.6272 Z" fill="#00D4FF"/><path d="M-48.64 23.3472 H48.64 V85.60640000000001 H-48.64 Z M-27.238400000000002 23.3472 V-3.8912 C-27.238400000000002 -46.6944 27.238400000000002 -46.6944 27.238400000000002 -3.8912 V23.3472" fill="none" stroke="#062A3C" stroke-width="26.624" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

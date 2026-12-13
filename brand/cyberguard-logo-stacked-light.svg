@@ -2,25 +2,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
 <defs>
   <linearGradient id="badgeFill" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
-    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+    <stop offset="0" stop-color="#0A5C79"/>
+    <stop offset="1" stop-color="#07373F"/>
   </linearGradient>
   <linearGradient id="badgeFillLight" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
-    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+    <stop offset="0" stop-color="#BDECFB"/>
+    <stop offset="1" stop-color="#B6F2E2"/>
   </linearGradient>
   <linearGradient id="iconBg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#0B2740"/>
+    <stop offset="0" stop-color="#0E3452"/>
     <stop offset="0.55" stop-color="#071426"/>
     <stop offset="1" stop-color="#04101F"/>
   </linearGradient>
   <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.18"/>
-    <stop offset="0.6" stop-color="#00D4FF" stop-opacity="0.04"/>
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.22"/>
+    <stop offset="0.6" stop-color="#00D4FF" stop-opacity="0.05"/>
     <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<circle cx="380" cy="220" r="149" fill="rgba(0,212,255,0.05)" stroke="rgba(7,20,38,0.16)" stroke-width="1.5"/><rect x="251" y="91" width="258" height="258" rx="77.39999999999999" fill="url(#badgeFillLight)" stroke="rgba(0,144,184,0.7)" stroke-width="2.4" opacity="1"/><g transform="translate(380 222.58)" fill="none" stroke="#071426" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -77.39999999999999 L63.46799999999999 -47.98799999999999 V1.5479999999999998 C63.46799999999999 40.248 30.959999999999997 65.01599999999999 0 77.39999999999999 C-30.959999999999997 65.01599999999999 -63.46799999999999 40.248 -63.46799999999999 1.5479999999999998 V-47.98799999999999 Z"/><path d="M-20.124 7.739999999999999 H20.124 V35.604 H-20.124 Z M-11.609999999999998 7.739999999999999 V-4.643999999999999 C-11.609999999999998 -21.672 11.609999999999998 -21.672 11.609999999999998 -4.643999999999999 V7.739999999999999"/><circle cx="0" cy="23.219999999999995" r="4.257" fill="#071426" stroke="none"/></g>
-<text x="122.60000000000002" y="500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#071426" text-anchor="start" letter-spacing="-1.56">CyberGuard</text><text x="551.6" y="500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#0090B8" text-anchor="start" letter-spacing="-1.56">AI</text>
+<circle cx="380" cy="220" r="176.73000000000002" fill="#EDF9FE" stroke="rgba(0,144,184,0.45)" stroke-width="1.5"/><rect x="251" y="91" width="258" height="258" rx="77.39999999999999" fill="url(#badgeFillLight)" stroke="#0B7E9E" stroke-width="2.4" opacity="1"/><g transform="translate(380 222.58)" fill="none" stroke="#071426" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -77.39999999999999 L63.46799999999999 -47.98799999999999 V1.5479999999999998 C63.46799999999999 40.248 30.959999999999997 65.01599999999999 0 77.39999999999999 C-30.959999999999997 65.01599999999999 -63.46799999999999 40.248 -63.46799999999999 1.5479999999999998 V-47.98799999999999 Z"/><path d="M-20.124 7.739999999999999 H20.124 V35.604 H-20.124 Z M-11.609999999999998 7.739999999999999 V-4.643999999999999 C-11.609999999999998 -21.672 11.609999999999998 -21.672 11.609999999999998 -4.643999999999999 V7.739999999999999"/><circle cx="0" cy="23.219999999999995" r="4.257" fill="#071426" stroke="none"/></g>
+<text x="122.60000000000002" y="500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#071426" text-anchor="start" letter-spacing="-1.56">CyberGuard</text><text x="551.6" y="500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="700" fill="#00708C" text-anchor="start" letter-spacing="-1.56">AI</text>
 <text x="380" y="556" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#334A63" text-anchor="middle" letter-spacing="0.4">Cybersecurity knowledge, grounded in evidence</text>
 </svg>

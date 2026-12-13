@@ -248,10 +248,7 @@ The app icon, mark, wordmark and both logo lockups live in [`brand/`](brand/READ
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/cyberguard-logo.png" width="420">
-  <img src="brand/cyberguard-logo-light.png" width="420" alt="CyberGuard AI logo">
-</picture>
+<img src="brand/cyberguard-logo-card.png" width="640" alt="CyberGuard AI logo">
 
 </div>
 

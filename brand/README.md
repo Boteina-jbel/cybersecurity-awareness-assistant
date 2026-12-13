@@ -20,6 +20,7 @@ regenerating or restyling is a one-line command.
 | `cyberguard-mark-light.svg` · `.png` | 1024 × 1024 | Mark alone on white backgrounds |
 | `cyberguard-logo.svg` · `.png` | 1000 × 400 @2× | Horizontal lockup for **dark** backgrounds |
 | `cyberguard-logo-light.svg` · `.png` | 1000 × 400 @2× | Horizontal lockup for **white / print** |
+| `cyberguard-logo-card.svg` · `.png` | 1040 × 400 @2× | Lockup already on a navy card — safe on any page background |
 | `cyberguard-logo-stacked.svg` · `-light` | 760 × 620 @2× | Vertical lockup — posters, title slides, report covers |
 | `cyberguard-wordmark.svg` · `-light` | 1000 × 240 @2× | Text only, when the mark is already beside it |
 | `cyberguard-social-1280x640.svg` · `.png` | 1280 × 640 @2× | GitHub social preview / Open Graph image |
@@ -40,16 +41,24 @@ Then screenshot each SVG to PNG at its intrinsic size (transparent background):
 $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 $out    = (Resolve-Path brand).Path
 
-function Shot($svg, $png, $w, $h, $scale) {
+function Shot($src, $png, $w, $h, $scale) {
   & $chrome --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 `
     --force-device-scale-factor=$scale --window-size="$w,$h" `
-    --screenshot="$out\$png" "file:///$out/$svg" 2>$null | Out-Null
+    --screenshot="$out\$png" "file:///$src" 2>$null | Out-Null
 }
 
-Shot 'cyberguard-icon.svg'              'cyberguard-icon-1024.png' 1024 1024 1
-Shot 'cyberguard-logo.svg'              'cyberguard-logo.png'      1000  400 2
-Shot 'cyberguard-logo-light.svg'        'cyberguard-logo-light.png' 1000 400 2
-Shot 'cyberguard-social-1280x640.svg'   'cyberguard-social-1280x640.png' 1280 640 2
+# SVG renders at its intrinsic size — the window must match it exactly
+Shot "$out/cyberguard-logo.svg"              'cyberguard-logo.png'           1000 400 2
+Shot "$out/cyberguard-logo-light.svg"        'cyberguard-logo-light.png'     1000 400 2
+Shot "$out/cyberguard-logo-card.svg"         'cyberguard-logo-card.png'      1040 400 2
+Shot "$out/cyberguard-social-1280x640.svg"   'cyberguard-social-1280x640.png' 1280 640 2
+
+# The icon must be scaled by an <img> at the exact target size —
+# opening the SVG directly in a small window crops it instead of scaling it.
+$s = 192
+"<body style='margin:0'><img src='file:///$out/cyberguard-icon.svg' width='$s' height='$s'></body>" |
+  Set-Content "$env:TEMP/icon-$s.html" -Encoding UTF8
+Shot "$env:TEMP/icon-$s.html" 'cyberguard-icon-192.png' $s $s 1
 ```
 
 > Do not name the helper `R` — that collides with the `Invoke-History` alias in PowerShell.

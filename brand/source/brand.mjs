@@ -1,13 +1,8 @@
-import { C, doc, mark, shieldLock, wordmark, tagline, t, rect } from './brand-lib.mjs';
+import { C, doc, mark, shieldLock, shieldSolid, appIcon, wordmark, tagline, t, rect } from './brand-lib.mjs';
 
 // ---------------------------------------------------------------- app icon
 export function icon() {
-  const S = 1024;
-  const b = [];
-  b.push(rect(0, 0, S, S, { fill: 'url(#iconBg)' }));
-  b.push(`<circle cx="512" cy="512" r="470" fill="url(#glow)"/>`);
-  b.push(mark(512, 512, 660));
-  return doc(S, S, b.join('\n'));
+  return doc(1024, 1024, appIcon(1024));
 }
 
 // ------------------------------------------------------------ standalone mark
@@ -51,6 +46,19 @@ const WM_SIZE = 120;
 export function wordmarkOnly(theme = 'dark') {
   const x0 = (WM_W - 6.6 * WM_SIZE) / 2;
   return doc(WM_W, 240, wordmark(x0, 168, WM_SIZE, theme));
+}
+
+// --------------------------------------------------- logo on a navy card
+export function logoCard() {
+  const W = 1040;
+  const H = 400;
+  const b = [];
+  b.push(rect(0, 0, W, H, { fill: '#071426', rx: 20 }));
+  b.push(`<circle cx="200" cy="200" r="330" fill="url(#glow)"/>`);
+  b.push(mark(160, 200, 240));
+  b.push(wordmark(310, 236, 84));
+  b.push(tagline(314, 286, 22));
+  return doc(W, H, b.join('\n'));
 }
 
 // ------------------------------------------------------- GitHub social preview
