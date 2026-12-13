@@ -33,3 +33,6 @@ rag-evaluation/.env
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Office lock/temp files
+~$*
