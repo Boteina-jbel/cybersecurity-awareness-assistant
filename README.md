@@ -97,10 +97,10 @@ Selection criteria, licensing and reliability scoring are documented in [`SELECT
 
 ![CyberGuard AI mobile screens](images/figure-4-mobile-screens.png)
 
-*Home, a grounded chat answer with source chips, and the citation sheet — rendered from the app's shipped component styles and copy, not a device screenshot.*
+*Screenshots from the installed Android build: home dashboard, a grounded answer, and the citation sheet showing the CISA source, its section and the semantic match.*
 
 - **Home** — daily security tip, topic grid, recent conversations.
-- **Chat** — topic filters, `GROUNDED` badge, tappable source chips, helpful/not-helpful feedback, bounded conversation history.
+- **Chat** — topic filters, `VERIFIED RAG SOURCES` badge on grounded answers, inline `[Source n]` markers, tappable source chips, helpful/not-helpful feedback, bounded conversation history.
 - **Citation sheet** — organisation, location, semantic match, official reference URL and a single tap to the publisher's document.
 - **Client security** — tokens only in Expo SecureStore, single-flight 401 refresh rotation, strict TypeScript (`tsc --noEmit`).
 

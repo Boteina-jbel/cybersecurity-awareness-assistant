@@ -187,7 +187,7 @@ Security is a chain: stateless JWT (30-minute access), opaque refresh tokens sto
 
 ## Mobile Application Development
 
-The client is React Native with Expo and strict TypeScript. Navigation has splash, onboarding, an auth stack, five main tabs (Home, Chat, Knowledge, History, Profile), and an admin stack. Expo shortened device iteration; TypeScript caught contract drift.
+The client is React Native with Expo and strict TypeScript. Navigation has splash, onboarding, an auth stack, five main tabs (Home, Ask AI, Topics, History, Profile), and an admin stack. Expo shortened device iteration; TypeScript caught contract drift.
 
 Axios is configured once. A request interceptor adds the Bearer token from SecureStore; a response interceptor refreshes on 401 and retries once. The single-flight promise prevents several simultaneous 401s from rotating the refresh token multiple times.
 
@@ -210,7 +210,7 @@ Chat is the centre of the experience: starter questions, typing indicator, Markd
 
 ![Figure 4 — Mobile application screens](../../images/figure-4-mobile-screens.png)
 
-*Figure 4 — UI rendering of the Home dashboard, a grounded Chat answer with source chips, and the citation sheet, built from the app's shipped styles.*
+*Figure 4 - The installed Android app: home dashboard, a grounded answer to a home Wi-Fi question, and the citation sheet for the CISA source behind it (NET-003, 72% semantic match).*
 
 ## RAG Evaluation with RAGAS
 
