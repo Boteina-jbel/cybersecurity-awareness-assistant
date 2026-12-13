@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071426"/>
+    <stop offset="1" stop-color="#04101F"/>
+  </linearGradient>
+  <radialGradient id="glowPrimary" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00E5A8" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#00E5A8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0D2D4E"/>
+    <stop offset="1" stop-color="#0A1F38"/>
+  </linearGradient>
+  <linearGradient id="barRetrieval" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#37E2FF"/>
+    <stop offset="1" stop-color="#0A8FB0"/>
+  </linearGradient>
+  <linearGradient id="barGeneration" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3DFFCE"/>
+    <stop offset="1" stop-color="#0A9E79"/>
+  </linearGradient>
+  <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.2" cy="1.2" r="1.2" fill="#00D4FF" fill-opacity="0.13"/>
+  </pattern>
+  <marker id="ah-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00D4FF"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00E5A8"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="ah-warning" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF5C77"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A855F7"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F4F8FC"/></marker>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#dotgrid)"/>
+<ellipse cx="288" cy="45" rx="672" ry="378" fill="url(#glowPrimary)"/>
+<ellipse cx="1472" cy="702" rx="480" ry="378" fill="url(#glowAccent)"/>
+<text x="60" y="58" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="2.4">CYBERGUARD AI  ·  FIGURE 1</text><text x="60" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">System architecture: one backend owns the RAG path</text><text x="60" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">The mobile client speaks only to /api/v1. PostgreSQL is the system of record; ChromaDB is a rebuildable similarity index.</text><rect x="1252" y="38" width="288" height="30" rx="15" fill="#0B1F36" stroke="#1C3B5E"/><text x="1396" y="57.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">31 documents · 1,958 chunks · 768-d embeddings</text>
+<rect x="60" y="170" width="260" height="570" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="84" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="2">MOBILE CLIENT</text>
+<text x="84" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">React Native · Expo</text>
+<text x="84" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">TypeScript strict · 5 tabs + admin</text>
+<rect x="76" y="276" width="228" height="112" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="94" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Screens</text>
+<text x="94" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Home · Chat · Knowledge</text><text x="94" y="337" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">History · Profile · Admin</text>
+<rect x="76" y="400" width="228" height="96" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="94" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Axios API client</text>
+<text x="94" y="444" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Bearer JWT + single-flight</text><text x="94" y="461" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">401 → refresh → retry once</text>
+<rect x="76" y="508" width="228" height="96" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="94" y="532" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Expo SecureStore</text>
+<text x="94" y="552" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">access + refresh tokens</text><text x="94" y="569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">OS keychain / keystore</text>
+<rect x="76" y="616" width="228" height="104" rx="12" fill="rgba(245,158,11,0.05)" stroke="rgba(245,158,11,0.35)" stroke-width="1" stroke-dasharray="4 4" opacity="1"/>
+<text x="94" y="642" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#F59E0B" text-anchor="start" opacity="1" letter-spacing="0">No direct access</text>
+<text x="94" y="664" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Keys, ChromaDB and Gemini stay</text><text x="94" y="680" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">server-side, behind the safety</text><text x="94" y="696" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">checks.</text>
+<rect x="390" y="170" width="690" height="570" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="414" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="2">SPRING BOOT BACKEND</text>
+<text x="414" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Java 21 · Spring Boot 3.5 · Spring AI 1.1</text>
+<text x="414" y="256" font-family="Cascadia Mono, Consolas, monospace" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">/api/v1  ·  stateless JWT  ·  RBAC  ·  feature-modular</text>
+<rect x="414" y="270" width="84" height="24" rx="12" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/><text x="456" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">JWT filter</text>
+<rect x="506" y="270" width="136" height="24" rx="12" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/><text x="574" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">Rate limit 15 / 25 rpm</text>
+<rect x="650" y="270" width="56" height="24" rx="12" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/><text x="678" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">RBAC</text>
+<rect x="714" y="270" width="94" height="24" rx="12" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/><text x="761" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">BOLA-scoped</text>
+<rect x="816" y="270" width="106" height="24" rx="12" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/><text x="869" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">Flyway validate</text>
+<rect x="414" y="306" width="642" height="82" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="434" y="330" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">ChatController → ChatOrchestrationService</text>
+<text x="434" y="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">resolves the conversation · loads bounded history · calls RagService</text><text x="434" y="367" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">persists messages + citations · returns ChatResponse</text>
+<rect x="410" y="402" width="650" height="210" rx="14" fill="rgba(0,229,168,0.045)" stroke="rgba(0,229,168,0.55)" stroke-width="1.2" opacity="1"/>
+<text x="430" y="428" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#00E5A8" text-anchor="start" opacity="1" letter-spacing="2">RAG CORE</text>
+<text x="1040" y="428" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" font-weight="400" fill="#94A3B8" text-anchor="end" opacity="1" letter-spacing="0">RagService.answerQuestion(...)</text>
+<rect x="430" y="446" width="114" height="74" rx="11" fill="#0B1F36" stroke="rgba(0,229,168,0.55)" stroke-width="1" opacity="1"/>
+<text x="487" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">PromptGuard</text>
+<text x="487" y="498" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">offensive gate</text>
+<text x="549" y="487" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">›</text>
+<rect x="554" y="446" width="114" height="74" rx="11" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="611" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">Contextualize</text>
+<text x="611" y="498" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">6 messages</text>
+<text x="673" y="487" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">›</text>
+<rect x="678" y="446" width="114" height="74" rx="11" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="735" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">Retrieve</text>
+<text x="735" y="498" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">top-5 · ≥ 0.55</text>
+<text x="797" y="487" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">›</text>
+<rect x="802" y="446" width="114" height="74" rx="11" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="859" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">PromptBuilder</text>
+<text x="859" y="498" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">XML context</text>
+<text x="921" y="487" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">›</text>
+<rect x="926" y="446" width="114" height="74" rx="11" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="983" y="478" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">Citations</text>
+<text x="983" y="498" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">from metadata</text>
+<rect x="430" y="549" width="5" height="5" rx="1.5" fill="#00E5A8"/><text x="442" y="556" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Fail closed: no chunk above 0.55 returns INSUFFICIENT_CONTEXT with zero citations.</text>
+<rect x="430" y="569" width="5" height="5" rx="1.5" fill="#00E5A8"/><text x="442" y="576" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Retrieved text is data, not instructions: &lt;retrieved_context&gt; is XML-isolated and sanitised.</text>
+<rect x="430" y="589" width="5" height="5" rx="1.5" fill="#00E5A8"/><text x="442" y="596" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Citations are extracted from ChromaDB metadata, never parsed from the model output.</text>
+<rect x="414" y="628" width="642" height="92" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="434" y="652" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Ingestion pipeline · async</text>
+<text x="434" y="672" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">manifest → 6 format loaders → normalise → 600 / 100-token chunks → embeddings</text><text x="434" y="689" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">SHA-256 idempotency · batches of 20 · interrupted jobs marked FAILED on startup</text>
+<rect x="1150" y="170" width="380" height="222" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="1174" y="198" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="1.8">GOOGLE GEMINI · HTTPS</text>
+<text x="1174" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Two models, two jobs</text>
+<line x1="1174" y1="242" x2="1506" y2="242" stroke="#16314F"/>
+<text x="1174" y="266" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" font-weight="400" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">gemini-3.5-flash-lite</text>
+<text x="1174" y="282" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">answer generation · configurable</text>
+<text x="1174" y="310" font-family="Cascadia Mono, Consolas, monospace" font-size="10.5" font-weight="400" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">gemini-embedding-001</text>
+<text x="1174" y="326" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">768 dims · multilingual EN / FR</text>
+<text x="1174" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0" font-style="italic">The model name is configuration, not code.</text>
+<rect x="1150" y="412" width="380" height="146" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<g transform="translate(1180 444)" fill="none" stroke="#00E5A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-10.88" rx="12.48" ry="4.48"/><path d="M-12.48 -10.88 V8.32 C-12.48 12.48 -6.72 14.72 0 14.72 C6.72 14.72 12.48 12.48 12.48 8.32 V-10.88"/><path d="M-12.48 -2.88 C-12.48 1.28 -6.72 3.52 0 3.52 C6.72 3.52 12.48 1.28 12.48 -2.88"/></g>
+<text x="1210" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">PostgreSQL 16</text>
+<text x="1210" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#00E5A8" text-anchor="start" opacity="1" letter-spacing="0">system of record</text>
+<text x="1174" y="486" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">users · roles · refresh tokens</text><text x="1174" y="503" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">documents · ingestion jobs</text><text x="1174" y="520" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">conversations · messages · citations</text>
+<rect x="1174" y="530" width="126" height="19" rx="9.5" fill="rgba(148,163,184,0.1)"/><text x="1237" y="543.11" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">schema owned by Flyway</text>
+<rect x="1150" y="578" width="380" height="162" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<g transform="translate(1180 610)" fill="none" stroke="#00D4FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -11.2 L13.76 -4.48 L0 2.24 L-13.76 -4.48 Z"/><path d="M-13.76 2.56 L0 9.28 L13.76 2.56"/></g>
+<text x="1210" y="606" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">ChromaDB 1.0.9</text>
+<text x="1210" y="624" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">rebuildable index</text>
+<text x="1174" y="652" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">1,958 chunks · 768-d cosine similarity</text><text x="1174" y="669" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">filterable metadata on every chunk</text><text x="1174" y="686" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">deleting a document updates both stores</text>
+<rect x="1174" y="704" width="171" height="19" rx="9.5" fill="rgba(0,229,168,0.1)"/><text x="1259.5" y="717.11" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">history survives a full reindex</text>
+<line x1="320" y1="470" x2="390" y2="470" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-start="url(#ah-primary)" marker-end="url(#ah-primary)"/>
+<text x="355" y="446" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">HTTPS</text>
+<text x="355" y="459" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">JWT</text>
+<line x1="1080" y1="270" x2="1150" y2="270" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-primary)"/>
+<text x="1115" y="261" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">chat</text>
+<line x1="1080" y1="312" x2="1150" y2="312" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-primary)"/>
+<text x="1115" y="303" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">embed</text>
+<line x1="1080" y1="480" x2="1150" y2="480" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-start="url(#ah-primary)" marker-end="url(#ah-primary)"/>
+<text x="1115" y="471" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">JPA</text>
+<line x1="1080" y1="650" x2="1150" y2="650" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-start="url(#ah-primary)" marker-end="url(#ah-primary)"/>
+<text x="1115" y="641" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">vector search</text>
+<rect x="60" y="770" width="1480" height="64" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="84" y="798" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Docker Compose stack: cyber-postgres · cyber-chroma · cyber-backend — health checks gate startup.</text>
+<text x="84" y="818" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Highlighted RAG core = the request path. Ingestion shares the same embedding model and vector store.</text>
+</svg>

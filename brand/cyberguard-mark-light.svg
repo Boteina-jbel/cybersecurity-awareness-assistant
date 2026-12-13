@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <linearGradient id="badgeFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
+    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+  </linearGradient>
+  <linearGradient id="badgeFillLight" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.30"/>
+    <stop offset="1" stop-color="#00E5A8" stop-opacity="0.14"/>
+  </linearGradient>
+  <linearGradient id="iconBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0B2740"/>
+    <stop offset="0.55" stop-color="#071426"/>
+    <stop offset="1" stop-color="#04101F"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.18"/>
+    <stop offset="0.6" stop-color="#00D4FF" stop-opacity="0.04"/>
+    <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<circle cx="512" cy="512" r="389" fill="rgba(0,212,255,0.05)" stroke="rgba(7,20,38,0.16)" stroke-width="3.9"/><rect x="176.60000000000002" y="176.60000000000002" width="670.8" height="670.8" rx="201.23999999999998" fill="url(#badgeFillLight)" stroke="rgba(0,144,184,0.7)" stroke-width="6.24" opacity="1"/><g transform="translate(512 518.708)" fill="none" stroke="#071426" stroke-width="8.58" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -201.23999999999998 L165.01679999999996 -124.76879999999998 V4.0248 C165.01679999999996 104.64479999999999 80.496 169.0416 0 201.23999999999998 C-80.496 169.0416 -165.01679999999996 104.64479999999999 -165.01679999999996 4.0248 V-124.76879999999998 Z"/><path d="M-52.322399999999995 20.124 H52.322399999999995 V92.57039999999999 H-52.322399999999995 Z M-30.185999999999996 20.124 V-12.074399999999999 C-30.185999999999996 -56.3472 30.185999999999996 -56.3472 30.185999999999996 -12.074399999999999 V20.124"/><circle cx="0" cy="60.37199999999999" r="11.0682" fill="#071426" stroke="none"/></g>
+</svg>

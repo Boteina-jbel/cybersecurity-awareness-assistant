@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071426"/>
+    <stop offset="1" stop-color="#04101F"/>
+  </linearGradient>
+  <radialGradient id="glowPrimary" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00E5A8" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#00E5A8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0D2D4E"/>
+    <stop offset="1" stop-color="#0A1F38"/>
+  </linearGradient>
+  <linearGradient id="barRetrieval" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#37E2FF"/>
+    <stop offset="1" stop-color="#0A8FB0"/>
+  </linearGradient>
+  <linearGradient id="barGeneration" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3DFFCE"/>
+    <stop offset="1" stop-color="#0A9E79"/>
+  </linearGradient>
+  <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.2" cy="1.2" r="1.2" fill="#00D4FF" fill-opacity="0.13"/>
+  </pattern>
+  <marker id="ah-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00D4FF"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00E5A8"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="ah-warning" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF5C77"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A855F7"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F4F8FC"/></marker>
+</defs>
+<rect width="1000" height="420" fill="url(#bg)"/>
+<rect width="1000" height="420" fill="url(#dotgrid)"/>
+<ellipse cx="180" cy="21" rx="420" ry="176.4" fill="url(#glowPrimary)"/>
+<ellipse cx="920" cy="327.6" rx="300" ry="176.4" fill="url(#glowAccent)"/>
+<text x="60" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="2.6">CYBERGUARD AI  ·  RAG CASE STUDY</text>
+<text x="60" y="122" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="35" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Grounding Cybersecurity</text>
+<text x="60" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="35" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Advice in Evidence</text>
+<text x="60" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">A citation-first assistant built with Spring Boot,</text>
+<text x="60" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Spring AI, ChromaDB, Gemini and React Native.</text>
+<rect x="60" y="238" width="80" height="24" rx="12" fill="rgba(0,212,255,0.12)"/><text x="100" y="254.56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">31 documents</text>
+<rect x="154" y="238" width="80" height="24" rx="12" fill="rgba(0,229,168,0.12)"/><text x="194" y="254.56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">1,958 chunks</text>
+<rect x="248" y="238" width="95" height="24" rx="12" fill="rgba(244,248,252,0.08)"/><text x="295.5" y="254.56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#F4F8FC" text-anchor="middle" opacity="1" letter-spacing="0">RAGAS-evaluated</text>
+<text x="60" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#64748B" text-anchor="start" opacity="1" letter-spacing="0">Cited answers · defensive guidance only</text>
+<g opacity="0.3" transform="translate(876 108)" fill="none" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -44 L36.08 -27.28 V0.88 C36.08 22.880000000000003 17.6 36.96 0 44 C-17.6 36.96 -36.08 22.880000000000003 -36.08 0.88 V-27.28 Z"/></g>
+<circle cx="866" cy="98" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="876" cy="98" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="886" cy="98" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="866" cy="108" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="876" cy="108" r="4.4" fill="#00D4FF" opacity="1"/><circle cx="886" cy="108" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="866" cy="118" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="876" cy="118" r="2.4" fill="#00D4FF" opacity="0.5"/><circle cx="886" cy="118" r="2.4" fill="#00D4FF" opacity="0.5"/>
+<text x="876" y="168" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="400" fill="#64748B" text-anchor="middle" opacity="1" letter-spacing="0">768-d vectors</text>
+<rect x="700" y="214" width="250" height="140" rx="14" fill="#0B1F36" stroke="rgba(0,212,255,0.4)" stroke-width="1" opacity="1"/>
+<rect x="716" y="226" width="52" height="18" rx="9" fill="rgba(0,229,168,0.12)"/><text x="742" y="238.42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="7" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">GROUNDED</text>
+<rect x="716" y="258" width="186" height="6" rx="3" fill="#F4F8FC" opacity="0.32"/>
+<rect x="716" y="274" width="142" height="6" rx="3" fill="#F4F8FC" opacity="0.24"/>
+<rect x="716" y="290" width="164" height="6" rx="3" fill="#F4F8FC" opacity="0.18"/>
+<rect x="716" y="310" width="78" height="22" rx="11" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.4)" stroke-width="1" opacity="1"/>
+<text x="755" y="325" font-family="Cascadia Mono, Consolas, monospace" font-size="7" font-weight="400" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">PHISH-001</text>
+<rect x="802" y="310" width="72" height="22" rx="11" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.4)" stroke-width="1" opacity="1"/>
+<text x="838" y="325" font-family="Cascadia Mono, Consolas, monospace" font-size="7" font-weight="400" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">AUTH-003</text>
+</svg>

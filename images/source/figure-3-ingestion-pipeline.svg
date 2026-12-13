@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071426"/>
+    <stop offset="1" stop-color="#04101F"/>
+  </linearGradient>
+  <radialGradient id="glowPrimary" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00D4FF" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#00D4FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowAccent" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#00E5A8" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#00E5A8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0D2D4E"/>
+    <stop offset="1" stop-color="#0A1F38"/>
+  </linearGradient>
+  <linearGradient id="barRetrieval" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#37E2FF"/>
+    <stop offset="1" stop-color="#0A8FB0"/>
+  </linearGradient>
+  <linearGradient id="barGeneration" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3DFFCE"/>
+    <stop offset="1" stop-color="#0A9E79"/>
+  </linearGradient>
+  <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="1.2" cy="1.2" r="1.2" fill="#00D4FF" fill-opacity="0.13"/>
+  </pattern>
+  <marker id="ah-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00D4FF"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00E5A8"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="ah-warning" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF5C77"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A855F7"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F4F8FC"/></marker>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#dotgrid)"/>
+<ellipse cx="288" cy="45" rx="672" ry="378" fill="url(#glowPrimary)"/>
+<ellipse cx="1472" cy="702" rx="480" ry="378" fill="url(#glowAccent)"/>
+<text x="60" y="58" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="2.4">CYBERGUARD AI  ·  FIGURE 3</text><text x="60" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Ingestion: six native formats, one chunk contract</text><text x="60" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">A manifest-driven, format-aware pipeline turns 31 verified documents into 1,958 searchable chunks — idempotently.</text><rect x="1297" y="38" width="243" height="30" rx="15" fill="#0B1F36" stroke="#1C3B5E"/><text x="1418.5" y="57.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">31 documents · 20.84 MB · 0 duplicates</text>
+<text x="60" y="184" font-family="Cascadia Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">01</text>
+<text x="88" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="1.6">READ &amp; VERIFY</text>
+<text x="60" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">manifest and integrity</text>
+<text x="404" y="184" font-family="Cascadia Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">02</text>
+<text x="432" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="1.6">PARSE</text>
+<text x="404" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">one loader per format</text>
+<text x="748" y="184" font-family="Cascadia Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">03</text>
+<text x="776" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="1.6">PREPARE</text>
+<text x="748" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">normalise and chunk</text>
+<text x="1092" y="184" font-family="Cascadia Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">04</text>
+<text x="1120" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="1.6">INDEX</text>
+<text x="1092" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">embed and persist</text>
+<rect x="60" y="228" width="300" height="96" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="78" y="254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Trigger</text>
+<text x="78" y="278" font-family="Cascadia Mono, Consolas, monospace" font-size="7.8" font-weight="400" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">/api/v1/admin/documents/ingest</text>
+<text x="78" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">or a single uploaded file</text>
+<rect x="60" y="338" width="300" height="162" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="78" y="364" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Corpus manifest</text><text x="78" y="384" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">31 documents · 20.84 MB</text>
+<rect x="78" y="392" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="88" y="407" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">PDF</text>
+<text x="150" y="407" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">10</text>
+<rect x="166" y="392" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="176" y="407" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">HTML</text>
+<text x="238" y="407" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">11</text>
+<rect x="254" y="392" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="264" y="407" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">MD</text>
+<text x="326" y="407" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">6</text>
+<rect x="78" y="418" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="88" y="433" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">TXT</text>
+<text x="150" y="433" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">2</text>
+<rect x="166" y="418" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="176" y="433" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">JSON</text>
+<text x="238" y="433" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">1</text>
+<rect x="254" y="418" width="82" height="22" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="264" y="433" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">CSV</text>
+<text x="326" y="433" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#00D4FF" text-anchor="end" opacity="1" letter-spacing="0">1</text>
+<text x="78" y="470" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">EN 26 · FR 5 · native formats</text>
+<text x="78" y="488" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">CISA 8 · NIST 7 · OWASP 7</text>
+<rect x="60" y="514" width="300" height="108" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="78" y="540" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">SHA-256 checksum</text><text x="78" y="560" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">integrity verified · 0 corrupted</text>
+<text x="78" y="582" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#F59E0B" text-anchor="start" opacity="1" letter-spacing="0">idempotency key: hash + model</text>
+<rect x="78" y="592" width="119" height="18" rx="9" fill="rgba(245,158,11,0.1)"/><text x="137.5" y="604.42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#F59E0B" text-anchor="middle" opacity="1" letter-spacing="0">unchanged file → skip</text>
+<rect x="404" y="228" width="300" height="104" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="422" y="254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">DocumentLoaderRegistry</text><text x="422" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">routes by extension and type</text><text x="422" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">emits segments, not whole files</text>
+<rect x="404" y="346" width="300" height="176" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="422" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Six native loaders</text>
+<rect x="422" y="388" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="432" y="404" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Pdf</text>
+<rect x="558" y="388" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="568" y="404" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Html</text>
+<rect x="422" y="416" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="432" y="432" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Markdown</text>
+<rect x="558" y="416" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="568" y="432" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">TxtRfc</text>
+<rect x="422" y="444" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="432" y="460" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">JsonKev</text>
+<rect x="558" y="444" width="128" height="24" rx="7" fill="#0E2742" stroke="#16314F" stroke-width="1" opacity="1"/>
+<text x="568" y="460" font-family="Cascadia Mono, Consolas, monospace" font-size="9" font-weight="400" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">CsvAsvs</text>
+<text x="422" y="490" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#00E5A8" text-anchor="start" opacity="1" letter-spacing="0">no artificial PDF conversion step</text>
+<text x="422" y="508" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">page or section survives extraction</text>
+<rect x="404" y="536" width="300" height="86" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="422" y="562" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">ExtractedSegment</text><text x="422" y="582" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">text + page / section label</text><text x="422" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">boilerplate dropped by loader</text>
+<rect x="748" y="228" width="300" height="96" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="766" y="254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">TextNormalizer</text><text x="766" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">whitespace · control characters</text><text x="766" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">rejects non-substantive fragments</text>
+<rect x="748" y="338" width="300" height="170" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="766" y="364" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Configurable chunker</text><text x="766" y="384" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">600 tokens · 100 overlap</text>
+<rect x="766" y="396" width="118" height="20" rx="6" fill="rgba(0,212,255,0.28)" stroke="rgba(0,212,255,0.45)" stroke-width="1" opacity="1"/>
+<rect x="838" y="396" width="118" height="20" rx="6" fill="rgba(0,212,255,0.16)" stroke="rgba(0,212,255,0.45)" stroke-width="1" opacity="1"/>
+<rect x="910" y="396" width="118" height="20" rx="6" fill="rgba(0,212,255,0.16)" stroke="rgba(0,212,255,0.45)" stroke-width="1" opacity="1"/>
+<text x="766" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">≈ 450 words per chunk</text>
+<text x="766" y="458" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">≈ 75 words of overlap</text>
+<rect x="766" y="470" width="128" height="18" rx="9" fill="rgba(0,212,255,0.1)"/><text x="830" y="482.42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">deterministic chunk ids</text>
+<rect x="748" y="522" width="300" height="100" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="766" y="548" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Chunk contract</text>
+<text x="766" y="564" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">documentCode · title · organization</text><text x="766" y="579" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">originalUrl · category · language</text><text x="766" y="594" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">format · publicationDate · pageOrSection</text><text x="766" y="609" font-family="Cascadia Mono, Consolas, monospace" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">sha256</text>
+<rect x="1092" y="228" width="448" height="146" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="1110" y="254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Embeddings</text>
+<text x="1110" y="296" font-family="Cascadia Mono, Consolas, monospace" font-size="9.2" font-weight="400" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">gemini-embedding-001 · 768 dims</text>
+<text x="1110" y="316" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">batches of 20 · 500 ms pause</text><text x="1110" y="332" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">6 retries · exponential backoff to 60 s</text>
+<rect x="1110" y="344" width="109" height="18" rx="9" fill="rgba(0,229,168,0.1)"/><text x="1164.5" y="356.42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">quota-safe batching</text>
+<circle cx="1424" cy="258" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1440" cy="258" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1456" cy="258" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1472" cy="258" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1488" cy="258" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1424" cy="274" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1440" cy="274" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1456" cy="274" r="3.2" fill="#00E5A8" opacity="0.95"/>
+<circle cx="1472" cy="274" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1488" cy="274" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1424" cy="290" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1440" cy="290" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1456" cy="290" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1472" cy="290" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1488" cy="290" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1424" cy="306" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1440" cy="306" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1456" cy="306" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1472" cy="306" r="2" fill="#00E5A8" opacity="0.4"/>
+<circle cx="1488" cy="306" r="2" fill="#00E5A8" opacity="0.4"/>
+<rect x="1092" y="388" width="448" height="110" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="1110" y="414" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">ChromaDB upsert</text><text x="1110" y="434" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">1,958 chunks · cosine index</text><text x="1110" y="450" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">metadata filters preserved for retrieval</text>
+<rect x="1092" y="512" width="448" height="110" rx="13" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/><text x="1110" y="538" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">PostgreSQL audit</text><text x="1110" y="558" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">documents · ingestion_jobs</text><text x="1110" y="574" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">status INDEXED · chunkCount · model</text>
+<rect x="1110" y="596" width="100" height="18" rx="9" fill="rgba(0,212,255,0.1)"/><text x="1160" y="608.42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#00D4FF" text-anchor="middle" opacity="1" letter-spacing="0">idempotent re-run</text>
+<line x1="360" y1="430" x2="404" y2="430" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-primary)"/>
+<text x="382" y="421" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">route</text>
+<line x1="704" y1="430" x2="748" y2="430" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-primary)"/>
+<text x="726" y="421" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">chunk</text>
+<line x1="1048" y1="430" x2="1092" y2="430" stroke="#00D4FF" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ah-primary)"/>
+<text x="1070" y="421" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="400" fill="#94A3B8" text-anchor="middle" opacity="1" letter-spacing="0">index</text>
+<rect x="60" y="654" width="1480" height="100" rx="14" fill="#0B1F36" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="84" y="682" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F4F8FC" text-anchor="start" opacity="1" letter-spacing="0">Idempotency and recovery</text>
+<text x="84" y="704" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Same SHA-256 + embedding model → skip; a changed file deletes its old chunks and is re-indexed. Batches of 20 keep provider quotas happy.</text>
+<text x="84" y="722" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">Ingestion runs asynchronously; jobs interrupted by a restart are marked FAILED on startup and can be re-run safely.</text>
+<rect x="1376" y="672" width="154" height="20" rx="10" fill="rgba(0,229,168,0.1)"/><text x="1453" y="685.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#00E5A8" text-anchor="middle" opacity="1" letter-spacing="0">async worker · startup-safe</text>
+<rect x="60" y="776" width="355" height="68" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="80" y="812" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">31</text>
+<text x="80" y="830" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">verified documents</text>
+<rect x="435" y="776" width="355" height="68" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="455" y="812" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">1,958</text>
+<text x="455" y="830" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">chunks in ChromaDB</text>
+<rect x="810" y="776" width="355" height="68" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="830" y="812" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#00D4FF" text-anchor="start" opacity="1" letter-spacing="0">768</text>
+<text x="830" y="830" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">dimensions per vector</text>
+<rect x="1185" y="776" width="355" height="68" rx="12" fill="#0E2742" stroke="#1C3B5E" stroke-width="1" opacity="1"/>
+<text x="1205" y="812" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#00E5A8" text-anchor="start" opacity="1" letter-spacing="0">0</text>
+<text x="1205" y="830" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#94A3B8" text-anchor="start" opacity="1" letter-spacing="0">duplicates / corrupted files</text>
+</svg>
